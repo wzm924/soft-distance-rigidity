@@ -1,0 +1,2135 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{anysize,mathrsfs,txfonts,latexsym,indentfirst}
+\usepackage{color,booktabs,graphicx}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+linktoc=all,pdfauthor={Ziming Wang},pdftitle={Rigidity of soft distances solving their associated
+degenerate elliptic equation}}
+\allowdisplaybreaks
+\textwidth=15cm
+\textheight=24.129cm
+\oddsidemargin=0.46cm
+\evensidemargin=0.46cm
+\topmargin=-15.36449pt
+\headheight=12pt
+\headsep=25pt
+\setlength{\parindent}{17pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\raggedbottom
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape Rigidity of Soft Distances}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\normalfont(\theenumi)}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\normalfont(\theenumii)}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\begin{document}
+\title{\bfseries\Large Rigidity of soft distances solving their\\
+associated degenerate elliptic equation%
+\footnotetext{\hspace{-0.35cm}2020 \textit{Mathematics Subject Classification}. Primary 31B15. Secondary 28A75, 35J70, 42B37.\endgraf
+\textit{Key words and phrases.} Soft distance, Ahlfors regular measures, degenerate elliptic equations, Green functions, uniform rectifiability.}}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\maketitle
+\vspace{-0.8cm}
+\begin{center}
+\begin{minipage}{13cm}
+\small\textbf{Abstract}\quad
+Let $\mu$ be a globally $d$-Ahlfors regular measure in $\R^n$, $0<d<n-1$, and set $k=n-d$. For $s>0$,
+$s\ne k-2$, we prove that the soft distance $D_s$ solves $\Div(D_s^{1-k}\nabla D_s)=0$ off the support
+precisely when $d$ is an integer and $\mu$ is a positive constant multiple of Hausdorff measure on an
+affine $d$-plane. This proves the higher-codimension case of the flatness conjecture of David and
+Mayboroda \cite[before Theorem~8.8]{Green} for globally regular measures and includes the logarithmic case
+$k=2$. For $k>2$ we also characterize uniform rectifiability and integrality of $d$ by a Carleson estimate
+for $\nabla(D_s/D_{k-2})$.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{Background and motivation}
+Let $\mu$ be a globally $d$-Ahlfors regular measure on $\R^n$ with support $E$ and
+codimension $k=n-d>1$. For $s>0$, the soft distance
+$D(X)=(\int_E|X-y|^{-d-s}\,d\mu(y))^{-1/s}$ is comparable to the distance from $X$ to $E$.
+We ask when $D$ itself solves the degenerate elliptic equation
+$$
+\Div(D^{1-k}\nabla D)=0\quad\text{in }\R^n\setminus E.
+$$
+For constant density on a plane, $D$ is a multiple of the ordinary distance and the equation
+holds for every $s>0$. Does the equation for a single $s\ne k-2$ force $\mu$ to be flat?
+
+This question arises in the compactness argument of David and Mayboroda
+\cite[Definition~8.1 and Lemma~8.4]{Green}, where the limiting Green function at infinity
+agrees with $D$ up to normalization. For $k\ne2$ they conjectured flatness away from the
+Newtonian exponent \cite[before Theorem~8.8]{Green}. Perstneva
+\cite[(6) and Theorems~1--3]{P} treated certain perturbations of planes and smooth densities.
+We prove the conjecture in the range $0<d<n-1$ and also treat $k=2$, when the equation
+reduces to harmonicity of $\log D$.
+
+\subsection{Main results}
+Fix a real number $0<d<n-1$ and set $k=n-d$. Let $\mu$ be a positive Radon measure on $\R^n$ with
+$E=\supp\mu\ne\varnothing$. Assume global $d$-Ahlfors regularity, so that for some $\Lambda\ge1$,
+\begin{equation}\label{ar}
+\Lambda^{-1}r^d\le\mu(B(x,r))\le\Lambda r^d
+\quad(x\in E,\ 0<r<\infty).
+\end{equation}
+For $s>0$ let $p=d+s$ and $a=k-2$. On $\Omega=\R^n\setminus E$ define
+\begin{equation}\label{eq:potentials}
+\begin{aligned}
+F(X)&=\int_E|X-y|^{-p}\,d\mu(y),&
+G(X)&=\int_E|X-y|^{-p-2}\,d\mu(y),\\
+D(X)&=D_{s,\mu}(X)=F(X)^{-1/s},&
+L_{s,\mu}&=-\Div(D_{s,\mu}^{1-k}\nabla).
+\end{aligned}
+\end{equation}
+The soft distance $D$ is smooth on $\Omega$ and $D\sim\delta=\dist(\cdot,E)$ by \eqref{eq:kernelbounds}.
+We set $D=0$ on $E$.
+The operator $L_{s,\mu}$ belongs to the class studied in \cite{DFM}. For uniformly rectifiable
+$\mu$ with $d\le n-2$, the weights $D^{1-k+\gamma}$, $-1<\gamma<1$, give elliptic measure
+in $A_\infty(\mu)$ \cite{DMur,F}.
+
+Call $\mu$ flat if $d$ is an integer and $\mu=c\HH^d\lfloor P$ for some $c>0$ and some affine $d$-plane
+$P$. In $\Omega$ the pointwise equation $L_{s,\mu}D=0$ is equivalent to
+\begin{equation}\label{scalar}
+D\Delta D=(k-1)|\nabla D|^2.
+\end{equation}
+\begin{theorem}\label{rigidity}
+Suppose \eqref{ar} and \eqref{scalar} hold and
+$$
+s\ne k-2 .
+$$
+Then $d$ is an integer and $\mu=c\HH^d\lfloor P$ for some $c>0$ and an affine $d$-plane $P$. Conversely, all
+these flat measures solve \eqref{scalar} for every $s>0$.
+\end{theorem}
+
+Write $X=(z,w)$ in tangential and normal coordinates relative to $P$. For $t=|w|$ and $u=u(t)$,
+$$
+\Div(t^{1-k}\nabla u)=t^{1-k}u''(t),\quad
+\int_{\R^k}t^{1-k}|\nabla u|^2\,dw
+=|\sph^{k-1}|\int_0^\infty|u'(t)|^2\,dt.
+$$
+For constant density on $P$, dilation in $F$ gives $D$ proportional to $t$, proving the converse.
+
+To see why $s=k-2$ is exceptional, set $T=D\Delta D-(k-1)|\nabla D|^2$. Then
+$$
+L_{s,\mu}D=-D^{-k}T,\quad
+\begin{cases}
+\Delta D^{2-k}=(2-k)D^{-k}T&\text{if } k\ne2,\\
+\Delta\log D=D^{-2}T&\text{if } k=2.
+\end{cases}
+$$
+For $1<k\le2$ the theorem covers all $s>0$. When $k>2$ and $s=a$, \eqref{scalar} holds for every
+$\mu$ satisfying \eqref{ar}, even for area measure on two parallel $d$-planes if $d$ is integral. Indeed,
+$$
+D_{a,\mu}^{2-k}(X)=\int_E |X-y|^{2-n}\,d\mu(y),\quad
+\Delta D_{a,\mu}^{2-k}=0\quad\text{in }\Omega.
+$$
+By David, Engelstein and Mayboroda \cite[Corollary~6.6 and Theorem~6.7]{DEM}, $D_{a,\mu}$ is a Green
+function at infinity up to normalization and elliptic measure at infinity is comparable to $\HH^d\lfloor E$.
+
+Now let $s\ne a$. A positive constant value of $|\nabla D|$ would imply flatness
+\cite[Corollary~3.2]{DEM}.
+This requires $(\nabla^2 D)\nabla D=0$, whereas \eqref{scalar} controls the trace of $\nabla^2 D$.
+Computing $\Delta F$ in two ways gives
+$$
+p(s-a)G=\Delta F=s(s-a)F|\nabla\log D|^2,\quad
+s\ne a\quad\Longrightarrow\quad |\nabla D|^2=\frac{pD^2G}{sF}\sim1 .
+$$
+The direction of $\nabla D$ enters at contacts $x\in E$ with exterior balls $B(x+Re,R)$, $|e|=1$.
+By \eqref{grad},
+$$
+\frac{d}{dt}\log\frac{D(x+te)}t\le C/R\quad(0<t<R/2).
+$$
+Together with $D(x+te)\sim t$, this gives a positive limit for $D(x+te)/t$ as $t\downarrow0$.
+Equality in the limiting half-space puts every blow-up in a hyperplane. We prove flatness of these
+blow-ups and improve flatness to obtain smooth minimal patches $M$ with density $\rho$ and second
+fundamental form $A$ satisfying
+$$
+\Delta_M(\rho^{2/s})+\frac{k+2s-4}{ks}|A|^2\rho^{2/s}=0 .
+$$
+Suppose there are nonflat solutions for fixed $n,d,s,\Lambda$. We rescale a minimizing sequence to
+obtain a nonflat limit attaining the least density at a regular point.
+For $s\ge2$ the minimum principle gives a planar patch of constant density, where
+strict heat comparison contradicts harmonic extension. For $0<s<2$ the same comparison contradicts the
+second-order expansion of the averaged potential at the minimum.
+
+We give partial answers to Feneuil's questions \cite[p.~141, (34) and (39)]{HDR}. Let $G^\infty_\beta$
+denote a Green function at infinity for $L_{\beta,\mu}$. For $s\ne a$ and $c>0$,
+Theorem~\ref{rigidity} and Corollary~\ref{cor:ratio} give
+$$
+\begin{aligned}
+G^\infty_s=cD_{s,\mu}
+&\ \Longrightarrow\ \mu\text{ is flat},\\
+a>0,\quad G^\infty_a=cD_{s,\mu}
+&\ \Longrightarrow\ \mu\text{ is flat}.
+\end{aligned}
+$$
+With $a>0$ and $s\ne a$, Corollary~\ref{cor:ratio} also gives
+$$
+\nabla(D_{s,\mu}/D_{a,\mu})=0\ \text{in }\Omega
+\quad\Longleftrightarrow\quad \mu\text{ is flat}.
+$$
+Constancy of all ratios for a fixed $\mu$ implies flatness for every $k>1$. These results leave aside
+a single pair of distinct non-Newtonian exponents and the general mixed Green function question.
+
+For $a>0$ and $s\ne a$, Corollary~\ref{cor:carleson} shows that
+$$
+\sup_{x\in E,\,R>0} R^{-d}
+\int_{B(x,R)\setminus E}
+\left|\nabla\frac{D_{s,\mu}}{D_{a,\mu}}\right|^2 \delta^{2-k}\,dX<\infty
+$$
+is equivalent to integrality of $d$ and uniform rectifiability of $E$. We deduce the geometric conclusion
+by compactness and the bilateral weak geometric lemma of David and Semmes \cite{DS}. Feneuil
+\cite[Lemma~1.26]{F} proved the estimate on uniformly rectifiable sets for every pair of positive exponents.
+For this pair it also follows from \cite[Theorem~1.8]{DFMG} with $\beta=a$, $\gamma=0$ and $\alpha=s$,
+since $G^\infty_a=cD_{a,\mu}$ and $D_{s,\mu}/D_{a,\mu}\sim1$ imply
+$$
+\left|\nabla\frac{D_{s,\mu}}{D_{a,\mu}}\right|
+\sim\left|\nabla\log\frac{G^\infty_a}{D_{s,\mu}}\right|.
+$$
+Related criteria involve gradients of soft distances \cite{EJM} and Green functions \cite{FL}.
+For approximation of solutions on a plane and logarithmic gradient estimates in codimension one,
+see \cite{DLM} and \cite{FLM}, respectively.
+
+For $k\ne2$ and $s\ne a$, Corollary~\ref{dm} verifies the hypothesis
+$\Upsilon_{\mathrm{flat}}(d,s,\Delta)$ of \cite[Theorem~8.8]{Green}. The coefficient and approximation
+assumptions remain in force, with the same measure and exponent in the operator and the soft distance.
+
+\subsection{Organization}
+Sections~\ref{sec:tangents} and~\ref{sec:selection} treat tangents and improvement of flatness.
+Section~\ref{sec:patches} derives the density equation. Section~\ref{sec:heat} proves the heat comparison
+and completes the proof of Theorem~\ref{rigidity}. Section~\ref{sec:applications} treats compact supports,
+ratios and Green functions.
+
+\subsection{Notation}
+We use the following conventions for distances, spherical averages and implicit constants.
+\begin{itemize}
+\item We write $E=\supp\mu$, $\Omega=\R^n\setminus E$ and
+$\delta(X)=\dist(X,E)$. For the soft distance $D=D_{s,\mu}$ we use $k=n-d$, $p=d+s$ and $a=k-2$.
+
+\item For integral $d$, we normalize $\HH^d$ to agree with Lebesgue
+measure on $d$-planes. In tangential and normal coordinates we write $X=(z,t\theta)$ with $z\in\R^d$, $t>0$
+and $\theta\in\sph^{k-1}$. The spherical average of $f$ is
+$\av{f}=|\sph^{k-1}|^{-1}\int_{\sph^{k-1}}f(\theta)\,d\theta$.
+
+\item We write $A\lesssim B$ if $A\le CB$ uniformly in the points and
+scales, and $A\sim B$ if $A\lesssim B\lesssim A$. The constant $C$ may change from line to line and may depend
+on $n,d,s,\Lambda$, on $\alpha,N$ once chosen, and on compact subpatches in local estimates.
+
+\end{itemize}
+
+\section{Tangents at contacts and the scalar equation}\label{sec:tangents}
+Throughout Sections~\ref{sec:tangents}--\ref{sec:heat} we assume \eqref{ar} and \eqref{scalar} with $s>0$,
+$s\ne a$. We first establish compactness and then derive the gradient identities used at a contact.
+
+\subsection{Estimates and compactness}
+
+The following estimates for \eqref{eq:potentials} require only \eqref{ar}. Take $X\in\Omega$ and $x_0\in E$
+with $|X-x_0|=\delta=\delta(X)$. For $q>0$, the ball $B(x_0,\delta)$ and the annuli
+$2^j\delta\le|X-y|<2^{j+1}\delta$ give
+$$
+\begin{aligned}
+\delta^{-q}
+&\lesssim_q (2\delta)^{-d-q}\mu(B(x_0,\delta))
+\le\int_E |X-y|^{-d-q}\,d\mu(y)\\
+&\le\sum_{j\ge0}(2^j\delta)^{-d-q}\mu(B(x_0,2^{j+2}\delta))
+\lesssim_q\delta^{-q}.
+\end{aligned}
+$$
+The same summable bounds justify differentiation in $B(X,\delta/2)$, since the derivative of order $l$ of the
+kernel there is bounded by $C_{q,l}|X-y|^{-d-q-l}$. In particular
+\begin{equation}\label{eq:kernelbounds}
+D\sim\delta,\quad G\sim\delta^{-s-2},\quad
+|\nabla^l F|\lesssim_l\delta^{-s-l},\quad
+|\nabla^l D|\lesssim_l\delta^{1-l}.
+\end{equation}
+For the last estimate, each term in $\nabla^l(F^{-1/s})$, $l\ge1$, is bounded up to a constant by
+$$
+F^{-1/s-j}\prod_{i=1}^j|\nabla^{l_i}F|
+\lesssim\delta^{1+js}\prod_{i=1}^j\delta^{-s-l_i}
+=\delta^{1-l},\quad l_i\ge1,\quad \sum_i l_i=l.
+$$
+For bounded Borel $A\subset E$, the upper bound in \eqref{ar} on ball covers gives $\mu(A)\lesssim\HH^d(A)$.
+In any bounded open $U\supset A$ take disjoint $B_j=B(x_j,r_j)\subset U$, $x_j\in A$, $r_j<\eta$, whose
+fivefold dilates cover $A$. Then $\HH^d_{10\eta}(A)\lesssim\sum_j r_j^d \lesssim\sum_j\mu(B_j)\le\mu(U)$. Here
+the subscript bounds the diameters in the Hausdorff content. Let $\eta\downarrow0$ and use outer regularity.
+Thus $\dim_{\HH} E=d$, and $E$ has zero Lebesgue measure.
+
+For $x\in E$ and $r>0$ set $S_{x,r}(Y)=(Y-x)/r$ and $\mu_{x,r}=r^{-d}(S_{x,r})_\#\mu$. The scaling laws are
+$$
+\begin{aligned}
+F_{\mu_{x,r}}(X)&=r^{-d}\int_E |X-(y-x)/r|^{-p}\,d\mu(y)
+=r^sF(x+rX),\\
+D_{s,\mu_{x,r}}(X)&=r^{-1}D(x+rX),\quad
+\nabla D_{s,\mu_{x,r}}(X)=\nabla D(x+rX).
+\end{aligned}
+$$
+These identities preserve both \eqref{ar} and \eqref{scalar}.
+
+Let $0\in E_i=\supp\mu_i$ and fix $\Lambda$. Extract $\mu_i\rightharpoonup\mu$ locally by the mass bounds. If
+$x_i\in E_i$ and $x_i\to x$, then eventually $B(x_i,r-2\eta)\subset\overline B(x,r-\eta)$ for $0<\eta<r/2$.
+Thus
+$$
+\mu(B(x,r))\ge\limsup_i\mu_i(\overline B(x,r-\eta))
+\ge\Lambda^{-1}(r-2\eta)^d.
+$$
+Hence $x\in E=\supp\mu$, in particular $0\in E$. Conversely, every open neighborhood of $x\in E$ eventually
+has positive $\mu_i$-mass, yielding $x_i\in E_i$ tending to $x$. For this
+choice the open-ball inequality gives $\mu(B(x,r))\le\liminf_i\mu_i(B(x,r))\le\Lambda(r+\eta)^d$. Let
+$\eta\downarrow0$ to preserve \eqref{ar}. Nearest points on bounded balls and the common Lipschitz bound imply
+$\delta_i=\dist(\cdot,E_i)\to\delta$ locally uniformly. If $K\Subset\Omega$ and $R>2\sup_{X\in K}|X|+1$, then
+$$
+\sup_{X\in K}\int_{|y|>R}\left|\nabla_X^l |X-y|^{-p}\right|\,d\mu_i(y)
+\lesssim_l\sum_{j\ge0}(2^jR)^{-s-l}\lesssim_l R^{-s-l}.
+$$
+Separation on $K$ and weak convergence with a compact cutoff give smooth convergence there. For each bounded
+ball $B$, $\sup_{B\cap\{\delta<\eta\}}|D_i-D| \lesssim 2\eta+\sup_B|\delta_i-\delta|$. Consequently $D_i\to D$
+locally uniformly everywhere and \eqref{scalar} passes to the limit off $E$. The convergence statements use
+only \eqref{ar} and apply simultaneously to any finite list of exponents. Centers tending to zero are handled
+by a vanishing translation.
+
+\subsection{The gradient identity and supports in a hyperplane}
+Set $m=m(X)=\frac1G\int_E y|X-y|^{-p-2}\,d\mu(y)$. The numerator has tail $O_X(R^{-s-1})$ by \eqref{ar}.
+Differentiation of $F$ as an integral and as $D^{-s}$ gives
+$$
+\begin{aligned}
+\nabla F&=-pG(X-m)=-sF\nabla\log D,\\
+\Delta F&=p(p+2-n)G\\
+&=sF\left((s+1)|\nabla\log D|^2-\Delta D/D\right)
+=s(s+2-k)F|\nabla\log D|^2.
+\end{aligned}
+$$
+Cancelling $s+2-k\ne0$ gives
+\begin{equation}\label{grad}
+|\nabla\log D|^2=\frac{pG}{sF},\quad
+\nabla\log D=|\nabla\log D|^2(X-m).
+\end{equation}
+In particular \eqref{eq:kernelbounds} gives
+$$
+|\nabla D|^2=D^2\frac{pG}{sF}
+\sim\delta^2\frac{\delta^{-s-2}}{\delta^{-s}}\sim1 .
+$$
+If $s=k-2$, both expressions for $\Delta F$ above vanish identically and yield no such lower bound.
+
+\begin{lemma}\label{plane}
+If $E$ lies in an affine hyperplane, the solution is flat.
+\end{lemma}
+\begin{proof}
+Take $E\subset\{X_n=0\}$, $t=X_n>0$, $e=e_n$. Set $q=D^2$, $b=q_t/t>0$, $A=\nabla^2 q$ and $w=\nabla
+q-(q/t)e$. Since $e\cdot m=0$, \eqref{grad} and \eqref{scalar} give
+$$
+\begin{aligned}
+b&=2q\,\partial_t\log D/t=2q|\nabla\log D|^2=2|\nabla D|^2,\\
+|\nabla q|^2&=4q|\nabla D|^2=2qb,\quad
+\tr A=\Delta q=2D\Delta D+2|\nabla D|^2=kb.
+\end{aligned}
+$$
+Differentiating $|\nabla q|^2=2qb$ and $q_t=tb$ yields
+$$
+\begin{aligned}
+(A-bI)\nabla q&=q\nabla b,\quad (A-bI)e=t\nabla b,\\
+(A-bI)w&=0,\quad
+t w\cdot\nabla b=w\cdot(A-bI)e=e\cdot(A-bI)w=0.
+\end{aligned}
+$$
+Differentiating $Aw=bw$ and using symmetry of the third derivatives, together with $\partial_i
+w=Ae_i-(w_i/t)e$, gives
+$$
+\begin{aligned}
+(\partial_w A)e_i
+&=(\partial_i A)w=(\partial_i b)w+(bI-A)(Ae_i-(w_i/t)e)\\
+&=(bA-A^2)e_i+(\partial_i b)w+w_i\nabla b,\\
+\partial_w A&=bA-A^2+w\otimes\nabla b+\nabla b\otimes w.
+\end{aligned}
+$$
+Multiply by $A^{j-1}$ and take the trace. Since $A^{j-1}w=b^{j-1}w$, the two rank-one terms contribute
+$2b^{j-1}w\cdot\nabla b=0$. Consequently
+$$
+\partial_w\tr(A^j)=j\tr(A^{j-1}\partial_w A)
+=j\left(b\tr(A^j)-\tr(A^{j+1})\right).
+$$
+Since $\partial_w b=0$, induction gives
+$$
+\tr(A^j)=kb^j\ \Longrightarrow\
+0=\partial_w\tr(A^j)=j(kb^{j+1}-\tr(A^{j+1})).
+$$
+Starting at $j=1$ and iterating through $j=3$ gives $\tr((A^2-bA)^2)=\tr A^4-2b\tr A^3+b^2\tr A^2=0$. Since
+$A$ is symmetric and $b>0$, $A/b$ is an orthogonal projection, and its trace $k$ must be an integer. Thus $q$
+is convex on the upper half-space. Its continuous nonnegative trace is convex, so its zero set $E$ is convex.
+The affine hull $P$ of $E$ contains a simplex in $E$ of full relative dimension. Consequently $\dim
+P=\dim_{\HH}E=d$ by \eqref{ar}.
+
+Suppose that $x\in P\setminus E$. Use the normal and tangential subspaces $N,T$ of $P$. Differentiation at $x$
+gives $\nabla_N F=0$, $\nabla^2_{NN}F=-pGI$ and $\nabla^2_{TN}F=0$ in block notation. By the chain rule for
+$q=F^{-2/s}$,
+$$
+\nabla^2 q(x)=
+\begin{pmatrix}
+\nabla^2_{TT}q(x)&0\\
+0&(2pqG/(sF))I_k
+\end{pmatrix}.
+$$
+The rank is at most $k$ by continuity from above. The lower block already has rank $k$, so the tangential
+block vanishes. If $y\in E$ is nearest to $x$, the segment $(y,x]$ lies in $P\setminus E$. Along this segment
+$q$ is affine and $q(y)=0$. Thus
+$$
+h q(x)=q(y+h(x-y))\lesssim h^2 |x-y|^2\quad(0<h\le1).
+$$
+Dividing by $h$ and sending $h\downarrow0$ contradicts $q(x)>0$. Thus $E=P$. On $P+te$ the convex function $q$
+is bounded by $Ct^2$, hence constant. Write $\mu=\rho\HH^d\lfloor P$ with $\rho\in L^\infty$ by \eqref{ar}.
+Set $\psi(u)=(1+|u|^2)^{-p/2}\in L^1(\R^d)$ and $\psi_t(u)=t^{-d}\psi(u/t)$. For any Lebesgue points $x,y$ of
+$\rho$,
+$$
+0=t^s(F(x+te)-F(y+te))
+=(\psi_t*\rho)(x)-(\psi_t*\rho)(y)
+\longrightarrow\|\psi\|_1(\rho(x)-\rho(y)).
+$$
+Thus $\rho$ is constant almost everywhere.
+\end{proof}
+
+\subsection{Blow-ups at a contact}
+An exterior ball contact is a point $x\in E\cap\partial B$ for an open ball $B\subset\Omega$. A blow-up at $x$
+means any locally weak limit of $\mu_{x,r_i}$ along $r_i\downarrow0$.
+
+\begin{lemma}\label{contact}
+Every blow-up at an exterior ball contact is flat. In particular $d$ is an integer.
+\end{lemma}
+\begin{proof}
+Translate the contact to zero and let the exterior ball have center $Re$ and radius $R$. Then $e\cdot y\le
+|y|^2/(2R)$ on $E$. At $X=te$ with $0<t<R/2$ we have $\delta=t$ by comparison with the sphere and with the
+origin. Since $|y|^2\le2|X-y|^2+2t^2$, we obtain
+$$
+e\cdot m\le\frac{1}{2RG}\int_E |y|^2 |te-y|^{-p-2}\,d\mu(y)
+\le\frac1R\left(\frac FG+t^2\right)\lesssim \frac{t^2}{R}.
+$$
+Writing $v=\nabla\log D$ gives $e\cdot v=(t-e\cdot m)|v|^2$ by \eqref{grad}. Completing the square yields
+$$
+\begin{aligned}
+\frac{d}{dt}\log\frac{D(te)}t
+&=e\cdot v-\frac1t
+=2e\cdot v-t|v|^2-\frac1t+(e\cdot m)|v|^2\\
+&=-t|v-e/t|^2+(e\cdot m)|v|^2\le C/R .
+\end{aligned}
+$$
+Since $D(te)\sim t$, the bounded nonincreasing function $\log(D(te)/t)-Ct/R$ has a finite limit $L$ at zero.
+If $\mu_{0,r_i}\rightharpoonup\mu_\infty$ with $r_i\downarrow0$, then
+$$
+e\cdot y\le r_i|y|^2/(2R)\quad(y\in r_i^{-1}E)
+\quad\Longrightarrow\quad \supp\mu_\infty\subset\{e\cdot y\le0\}.
+$$
+For fixed $t>0$,
+$$
+\frac{D_\infty(te)}{t}
+=\lim_i\frac{D(r_it e)}{r_it}=\exp(L).
+$$
+Use the derivative identity for this limiting measure. Both terms on the right are nonpositive, so
+$$
+0=-t|v_\infty-e/t|^2+(e\cdot m_\infty)|v_\infty|^2,\quad
+\int(-e\cdot y)|te-y|^{-p-2}\,d\mu_\infty(y)=0 .
+$$
+Here $|v_\infty|>0$ by \eqref{grad}. The kernel is strictly positive and $-e\cdot y\ge0$ on the support, hence
+the support lies in $e^\perp$. Lemma~\ref{plane} applies to each such limit. A nearest point to any point
+outside the support supplies such a contact, and compactness supplies at least one blow-up. Thus $d$ is an
+integer and $k\ge2$.
+\end{proof}
+
+\section{Improvement of flatness by scale selection and linearization}\label{sec:selection}
+We measure the error of a flat model away from its plane. An angular average will control the displacement of
+the support from that plane.
+
+\subsection{Comparison of affine models}
+Choose $0<c_0<c_1$ so that every flat solution satisfying \eqref{ar} has $D=c\dist(\cdot,P)$ with $c_0<c<c_1$.
+For $x\in E$, $r>0$ use orthonormal coordinates $(z,w)\in\R^d\times\R^k$ based at the projection of $x$ onto
+$P=\{w=0\}$. Set
+$$
+\begin{aligned}
+\mathcal A(x,r,P)&=\{(z,w):|z|\le4r,\ r/2\le|w|\le2r\},\\
+e(x,r)&=\min_{\substack{c\in[c_0,c_1],\ \dim P=d\\ \dist(x,P)\le r/4}}
+r^{-1}\sup_{\mathcal A(x,r,P)}|D-c\dist(\cdot,P)|.
+\end{aligned}
+$$
+Translate $x$ to zero and divide lengths by $r$. The parameter space
+$$
+\{(\Pi,b,c):\Pi^T=\Pi^2=\Pi,\ \tr\Pi=k,\ \Pi b=b,\ |b|\le1/4,\ c_0\le c\le c_1\}
+$$
+is compact, with planes $\Pi X=b$. Local orthonormal frames give Hausdorff continuity of the test regions. The
+minimum exists and is continuous in $x\in E$ and $r>0$ and under locally uniform convergence of $D$. Moreover
+$e(x,r)\lesssim1$ and $e_\mu(x,r)=e_{\mu_{x,r}}(0,1)$.
+
+Vanishing at one center and scale forces flatness. Indeed, for $|h|<\delta(X)/8$ one can expand the kernel at
+$X$ using
+$$
+|X+h-y|^{-p}=|X-y|^{-p}(1+z)^{-p/2},\quad
+|z|=\left|\frac{2h\cdot(X-y)+|h|^2}{|X-y|^2}\right|
+\le\frac{17}{64}.
+$$
+The binomial series is absolutely dominated by $C_p|X-y|^{-p}$. Thus $F$ is real analytic off $E$. Agreement
+with $(c\dist(\cdot,P))^{-s}$ on the interior of the annulus continues throughout $\R^n\setminus(E\cup P)$. To
+see connectedness, let $S=E\cup P$ or $S=E$. For $X\notin S$ we have
+$$
+\{Z:[X,Z]\cap S\ne\varnothing\}
+\subset\bigcup_{m\ge1}\{X+\lambda(y-X):y\in S\cap B(0,m),\ 1\le\lambda\le m\}.
+$$
+These are Lipschitz images of sets of dimension at most $d+1<n$. Indeed, over base balls of radii $r_j<1$ the
+product cover costs, for $q>d+1$, $\sum_j O_m(r_j^{-1})r_j^q\lesssim_m\sum_jr_j^{q-1}$, which can be
+arbitrarily small. Thus almost every intermediate point joins two exterior points by segments avoiding $S$.
+For $S=E$ this also works for nonintegral $d$. By continuity $D=c\dist(\cdot,P)$ everywhere, so $E=P$ and
+Lemma~\ref{plane} applies.
+
+By compactness, if $e(x_i,r_i)\to0$, then every normalized limit is flat. In minimizing coordinates, after
+extraction,
+$$
+x_i'\to0,\quad c_i\to c\in(c_0,c_1),\quad
+D_i(z,w)\to c|w|\quad\text{locally uniformly}.
+$$
+Here $x_i'$ denotes the transformed center. We use two consequences.
+\begin{enumerate}
+\item Suppose the errors $e_1,e_2$ tend to zero and
+$$
+1/2\le r_1/r_2\le2,\quad |x_1-x_2|\le\min(r_1,r_2)/10 .
+$$
+After passage to a subsequence, both normalized models have the same flat limit. In units of the smaller
+radius, height $3/2$ lies strictly inside both limiting radial ranges. The test regions therefore share an
+interior ball of uniform size.
+
+In coordinates normalized by the smaller radius, write $\Pi_i$ for the orthogonal normal projections and
+$a_i=\Pi_i a_i$ for the bounded offsets. Denote the two coefficients by $b_i$. The squared models are the
+quadratic polynomials
+$$
+Q_i(X)=b_i^2|\Pi_iX-a_i|^2
+=b_i^2\left(X\cdot\Pi_i X-2a_i\cdot X+|a_i|^2\right).
+$$
+Their difference is $O(e_1+e_2)$ on the common ball, and hence so are all its coefficients by equivalence of
+norms in finite dimensions. Since $\tr\Pi_i=k$ and $b_i\ge c_0$, we obtain successively
+$$
+\begin{aligned}
+k|b_1^2-b_2^2|&\le n\|b_1^2\Pi_1-b_2^2\Pi_2\|\lesssim e_1+e_2,\\
+\|\Pi_1-\Pi_2\|+|a_1-a_2|
+&\lesssim |b_1^2-b_2^2|+\|b_1^2\Pi_1-b_2^2\Pi_2\|
++|b_1^2a_1-b_2^2a_2|\\
+&\lesssim e_1+e_2 .
+\end{aligned}
+$$
+\item For every $\delta_0>0$ there are $L>1$ and $\tau>0$
+such that $e(y,r)\ge\delta_0$ forces $E\cap B(y,Lr)$ to escape the $\tau r$ neighborhood of \emph{each} affine
+hyperplane. Otherwise by compactness a limiting solution would lie in a hyperplane and have error at least
+$\delta_0$ at unit scale, contrary to Lemma~\ref{plane}.
+\end{enumerate}
+
+\subsection{A normal second moment}
+The next estimate detects the displacement in (ii) from a larger scale. Use the coordinates of a model plane
+and write $t=|w|$, $\theta=w/t$, $y=(u,v)$, and $b=s+2-k\ne0$. The kernel gives
+\begin{equation}\label{ang}
+\Delta F+\frac b t F_t=\frac{pb}t
+\int \theta\cdot v\, |(z,t\theta)-y|^{-p-2}\,d\mu(y).
+\end{equation}
+The average in $\theta$ of the inner integrand is nonnegative and bounded below by $c
+t|v|^2(|u-z|+|v|+t)^{-p-4}$. Indeed set $H=|u-z|^2+t^2+|v|^2$ and $q=\theta\cdot v$. Pairing $\theta$ with
+$-\theta$ and applying the mean value theorem gives
+$$
+\frac q2\left[(H-2tq)^{-(p+2)/2}-(H+2tq)^{-(p+2)/2}\right]
+\ge c\,t q^2 (|u-z|+|v|+t)^{-p-4}.
+$$
+Use $\av{q^2}=|v|^2/k$ and take the absolute value of the prefactor $pb/t$ in \eqref{ang}, since $b$ may be
+negative. At $z=0$, $t=r$ we deduce
+\begin{equation}\label{moment}
+\int\frac{|v|^2}{(r+|y|)^{p+4}}\,d\mu(y)
+\lesssim r^{-s-2}e(x,r)
+\end{equation}
+in the minimizing coordinates. For $e(x,r)<c_0/4$, write $D_0=c\dist(\cdot,P)$. On $\mathcal A$ both distances
+exceed or equal $c_0r/4$. With $\Psi(u)=u^{-a}$ for $a\ne0$ and $\Psi(u)=\log u$ for $a=0$, interior estimates
+for the harmonic difference followed by the chain rule give
+$$
+\begin{aligned}
+\|\Psi(D/r)-\Psi(D_0/r)\|_{L^\infty(\mathcal A)}&\lesssim e(x,r),\\
+|\nabla^l(F-D_0^{-s})(0,r\theta)|&\lesssim r^{-s-l}e(x,r)\quad(l=0,1,2).
+\end{aligned}
+$$
+The model annihilates the left side of \eqref{ang}. Average in $\theta$ to get \eqref{moment}. For $e(x,r)\ge
+c_0/4$ the same bound follows from $|v|\le|y|$ and annular summation using \eqref{ar}.
+
+\subsection{Selection of a center and a scale}
+Fix $1/2<\alpha<1$.
+\begin{proposition}\label{improve}
+There is an $\eps_0>0$ such that $e(x,R)<\eps_0$ implies
+$$
+e(x,r)\le (r/R)^\alpha\quad(0<r\le R/2).
+$$
+\end{proposition}
+
+We prove Proposition~\ref{improve} by contradiction, completing the proof in Subsection~\ref{sec:linear}.
+Normalize a sequence of counterexamples at $(0,1)$ with $e(0,1)\to0$. After extraction the solutions converge
+locally to a flat one. Suppressing indices, continuity gives a largest crossing
+$$
+e(0,R)=R^\alpha,\quad e(0,t)\le t^\alpha\quad(R\le t\le1/2),\quad R\to0 .
+$$
+Indeed, the conclusion fails at some smaller scale and the errors tend uniformly to zero on compact intervals
+of positive scales. For fixed $N>d+2+\alpha$, maximize over $y\in E$, $0<r\le1/2$ the quantity
+\begin{equation}\label{score}
+e(y,r)\,r^{-\alpha}\min(1,(r/R)^{N+\alpha})
+\left(\frac r{r+|y|}\right)^N .
+\end{equation}
+Write $\mathcal S(y,r)$ for the score. Boundedness of $e$ gives
+$$
+\mathcal S(y,r)\lesssim r^N R^{-N-\alpha},\quad
+\mathcal S(y,r)\lesssim r^{N-\alpha}|y|^{-N}\quad (y\ne0).
+$$
+The bounds exclude escape to $r=0$ or $|y|=\infty$ for a fixed example, so the maximum is attained and at
+least $\mathcal S(0,R)=1$. Along maximizers the second bound yields
+$$
+|y|\lesssim r^{1-\alpha/N},\quad
+r\ge c>0\ \Longrightarrow\ \mathcal S(y,r)\le c^{-\alpha}e(y,r)\to0
+$$
+by convergence to a flat solution. Hence $T=\max(R,r,|y|)\to0$.
+
+Suppose $\eps=e(y,r)\ge\delta_0>0$ along a subsequence. By (ii), applied to a hyperplane containing the
+minimizing plane at $(0,T)$, some $y'\in E\cap B(y,Lr)$ satisfies, in its model coordinates,
+$$
+B(y',\tau r/2)\subset\{(u,v):|v|\ge\tau r/2,\ |(u,v)|\lesssim_{\delta_0}T\},
+\quad \mu(B(y',\tau r/2))\gtrsim_{\delta_0}r^d.
+$$
+Restricting \eqref{moment} to this ball gives
+$$
+c_{\delta_0}\frac{r^{d+2}}{T^{d+s+4}}
+\lesssim T^{-s-2}e(0,T),\quad
+(r/T)^{d+2}\lesssim_{\delta_0}e(0,T)\le T^\alpha.
+$$
+The product of the two penalties in \eqref{score} is at most $(r/T)^N$, using the scale penalty if $T=R$ and
+the spatial penalty if $T=|y|$. Thus the score is bounded by $C T^{-\alpha}(r/T)^{N-\alpha}
+\lesssim_{\delta_0} T^{\alpha((N-\alpha)/(d+2)-1)}\longrightarrow0$. This contradicts the lower bound one and
+proves $\eps\to0$.
+
+Denote the original maximizing center and radius by $y_i^0,r_i$. Rescale there, choosing minimizing
+coordinates. Write $x_i\to0$ for the new centers, $c_i\to c$ for their coefficients and $\eps_i\to0$ for their
+errors. In the new coordinates maximality gives
+\begin{equation}\label{econtrol}
+e_i(y,t)\le \eps_i\,t^\alpha
+\max(1,t^{-2N-\alpha})
+\left(1+\frac{|y-x_i|}{t}\right)^N
+\quad\left(y\in E_i,\ 0<t\le\frac1{2r_i}\right).
+\end{equation}
+Indeed this range is exactly the condition $r_it\le1/2$ for comparing scores. Write $R_i$ for the original
+crossing radius and $y'$ for the point corresponding to $y$. The ratio of the scale penalties satisfies
+$$
+\frac{\min(1,(r_i/R_i)^{N+\alpha})}
+{\min(1,(r_it/R_i)^{N+\alpha})}
+\le\max(1,t^{-N-\alpha}).
+$$
+For the spatial factor, $|y'-y_i^0|=r_i|y-x_i|$ gives
+$$
+\frac{1+|y'|/(r_it)}{1+|y_i^0|/r_i}
+\le\max(1,1/t)\left(1+\frac{|y-x_i|}{t}\right).
+$$
+Raising this to $N$ and including the factor $t^\alpha$ proves \eqref{econtrol}. Since $r_i\to0$, the allowed
+range contains every fixed compact interval of positive scales for all large $i$.
+
+\subsection{The linearized limit}\label{sec:linear}
+We show that the limiting error is the first variation of a flat model. Changing the plane and coefficient
+will then contradict minimality.
+
+\subsubsection{Compactness away from the plane}
+For $t>0$ and $(z,t\theta)\notin E_i$ define
+$$
+h_i(z,t,\theta)=\eps_i^{-1}\log\frac{D_i(z,t\theta)}{c_i t}.
+$$
+Each compact subset of $t>0$ eventually lies in these domains by local support convergence. The functions are
+uniformly bounded there for all sufficiently large $i$, and for each fixed $t\ge1$ they satisfy
+\begin{equation}\label{growth}
+\limsup_i\sup_{|z|\le t,\ \theta\in\sph^{k-1}}|h_i(z,t,\theta)|
+\le C t^\alpha .
+\end{equation}
+Indeed, for fixed $t\ge1$ compare the successive models centered at $x_i$ at scales $1,2,\ldots,2^j,t$ with
+dyadic intermediate scales. By the first comparison fact and \eqref{econtrol} at $y=x_i$, the accumulated
+errors in the coefficients and projections, and in the offsets measured from $x_i$, are bounded respectively
+by
+$$
+C\eps_i\sum_{2^l\le t,\,l\ge0}2^{l\alpha}\lesssim\eps_i t^\alpha,\quad
+C\eps_i\sum_{2^l\le t,\,l\ge0}2^{l(1+\alpha)}
+\lesssim\eps_i t^{1+\alpha}.
+$$
+Divide by $t$ in the distance estimate to obtain \eqref{growth}. For $K\Subset\{t>0\}$ set $t_-=\min_K t$,
+$t_+=\max_K t$. First change the radius at $x_i$ from $1$ to $t$ by ratios in $[1/2,2]$, then follow $[0,z]$
+in the limiting plane with mesh $t_-/40$. Local support convergence supplies nearby centers in $E_i$ with
+successive gaps $<t/10$. The number of links and the accumulated error satisfy
+$$
+\begin{aligned}
+N_K&\lesssim1+|\log t_-|+|\log t_+|+\sup_K|z|/t_-,\\
+\sup_K|D_i(z,t\theta)-c_i t|&\lesssim_K N_K\eps_i=O_K(\eps_i).
+\end{aligned}
+$$
+Indeed \eqref{econtrol} and (i) apply at each link and the last test contains a neighborhood of $(z,t\theta)$.
+
+To obtain derivative bounds, if $a\ne0$ observe that
+$$
+\frac{D_i^{-a}-(c_i t)^{-a}}{-a\eps_i}
+=(c_i t)^{-a}\frac{e^{-a\eps_i h_i}-1}{-a\eps_i}
+$$
+is harmonic and bounded on each such compact set for large $i$. For $a=0$ use the harmonic function $h_i$
+directly. Interior estimates on slightly larger compact sets and smooth inversion of these expressions now
+give subsequential smooth convergence to $h$ on $t>0$. In the coordinates $(z,w)$ write $\Delta$ for the full
+Laplacian. The limit of the harmonic functions above is $c^{-a}t^{-a}h$. Since $\Delta
+t^{-a}=(-a)(k-2-a)t^{-a-2}=0$, we have $0=t^a\Delta(t^{-a}h)=\Delta h+2t^a\nabla t^{-a}\cdot\nabla h$. Thus in
+both cases
+\begin{equation}\label{H}
+\Delta h-2a\,h_t/t=0.
+\end{equation}
+
+\subsubsection{The spherical mean and the second moment}
+For every fixed $T\ge1$, apply \eqref{ang} at $z=0,t=T$ in the unit-scale minimizing coordinates. The same
+model comparison on a slightly larger test region and interior estimates give
+\begin{equation}\label{M}
+\limsup_i \eps_i^{-1}
+\int |v|^2(T+|y|)^{-p-4}\,d\mu_i(y)
+\le C T^{\alpha-s-2}.
+\end{equation}
+Indeed comparison at scales $1$ through $T$, followed by harmonic interior estimates as in \eqref{moment},
+yields
+$$
+\begin{aligned}
+\sup_{|z|\le T/4,\ 3T/4\le t\le5T/4}|D_i-c_i t|&\lesssim\eps_iT^{1+\alpha},\\
+|\nabla^l(F_i-(c_i t)^{-s})(0,T\theta)|&\lesssim\eps_i T^{\alpha-s-l}
+\quad(l=0,1,2).
+\end{aligned}
+$$
+Average in \eqref{ang} to get \eqref{M}. Set $d\sigma_i=\eps_i^{-1}|v|^2\,d\mu_i$. The estimate with $T=1$
+bounds the masses on every compact set. After further extraction we obtain local weak convergence to a
+positive measure $\sigma$ carried by the horizontal plane, by convergence of the supports of $\mu_i$. For
+$|y|\ge T$ we have $|y|^{-p-4}\le2^{p+4}(T+|y|)^{-p-4}$, whence
+\begin{equation}\label{eq:moment-tail}
+\limsup_{i\to\infty}\int_{|y|\ge T}|y|^{-p-4}\,d\sigma_i(y)
+\le C T^{\alpha-s-2}.
+\end{equation}
+This bound is obtained for each fixed $T$. Its right side tends to zero as $T\to\infty$. The same estimate for
+the limit on $|y|>T$ follows by approximation from below with continuous compact cutoffs.
+
+Average \eqref{ang} in $\theta$, subtract the flat model, and divide by $\eps_i$. On the right the limit is
+$$
+\frac{pb(p+2)}k\int_{\R^d}(|z-u|^2+t^2)^{-(p+4)/2}\,d\sigma(u).
+$$
+To see the limit, fix $(z,t)$ with $t>0$ and a continuous cutoff equal to one for $|y|\le T$ and zero for
+$|y|\ge2T$, with $T>4(|z|+t+1)$. On the truncated supports $v\to0$ uniformly as $i\to\infty$. With
+$H=|z-u|^2+t^2+|v|^2$ the expansion is
+$$
+\frac1t\av{\theta\cdot v\,(H-2t\theta\cdot v)^{-(p+2)/2}}
+=\frac{p+2}{k}|v|^2 H^{-(p+4)/2}+O_{z,t,T}(|v|^3).
+$$
+The constant term averages to zero. After division by $\eps_i$, the integrated remainder and the outside
+contribution satisfy
+$$
+\begin{aligned}
+\eps_i^{-1}\int_{B_{2T}} |v|^3\,d\mu_i
+&\le \sigma_i(B_{2T})\sup_{\supp\mu_i\cap B_{2T}}|v|=o_{i\to\infty}(1),\\
+\limsup_i\eps_i^{-1}\int_{|y|\ge T}|v|^2|y|^{-p-4}\,d\mu_i
+&\lesssim T^{\alpha-s-2}\longrightarrow0
+\end{aligned}
+$$
+by antipodal pairing in the tail and \eqref{eq:moment-tail}. Pass first to the weak limit with the cutoff,
+then let $T\to\infty$. On the left $(F_i-(c_i t)^{-s})/\eps_i\to-s c^{-s}t^{-s}h$ smoothly on compact sets.
+Setting $h_0=\av h$ and using \eqref{H}, we obtain
+\begin{equation}\label{zeroeq}
+U=\partial_t h_0/t=C_* t^s \int (|z-u|^2+t^2)^{-(p+4)/2}\,d\sigma(u),
+\quad C_*=\frac{p(p+2)c^s}{ks}.
+\end{equation}
+In fact on radial functions the left operator of \eqref{ang} is $L_{s+1}$, where
+$L_q=\Delta_z+\partial_{tt}+qt^{-1}\partial_t$. The product rule gives, for any $m$ and any smooth $V$,
+$L_q(t^m V)=t^m L_{q+2m}V+m(m-1+q)t^{m-2}V$. In particular $L_{s+1}(t^{-s}h_0)=t^{-s}L_{1-s}h_0$. Since
+$L_{1-a}h_0=0$ by \eqref{H}, subtraction yields $L_{1-s}h_0=(a-s)U=-bU$. Multiplication by $-s c^{-s}t^{-s}$
+and cancellation of $b\ne0$ give the positive constant in \eqref{zeroeq}.
+
+Differentiating $L_{1-a}h_0=0$ and substituting $h_{0,t}=tU$ yields $\partial_t L_{1-a}h_0=tL_{3-a}U=0$. On
+the other hand, for $R_u=(|z-u|^2+t^2)^{1/2}$ and $\lambda=p+4$,
+$$
+L_{s+5}(R_u^{-\lambda})
+=\lambda(\lambda+2-d-1-(s+5))R_u^{-\lambda-2}=0.
+$$
+Derivatives under the integral in \eqref{zeroeq} are permitted by the weighted tail estimate on every compact
+subset of $t>0$. The product rule and the two equations for $U$ therefore give
+$$
+\begin{aligned}
+0&=t^sL_{s+5}(t^{-s}U)=L_{5-s}U-4sU/t^2,\\
+4sU&=t^2(L_{5-s}-L_{3-a})U=(2+a-s)tU_t=(k-s)tU_t.
+\end{aligned}
+$$
+For $k=s$ we have $U=0$. Otherwise set $\lambda=4s/(k-s)$ and solve the last equation to get
+$$
+U=C(z)t^\lambda,\quad
+h_0(z,t)-h_0(z,1)=\frac{C(z)}{\lambda+2}(t^{\lambda+2}-1).
+$$
+If $s<k$, then $\lambda>0$ and \eqref{growth} forces $C=0$. If $s>k$, then $\lambda<-4$ and
+$0=t^{2-\lambda}L_{3-a}U=t^2\Delta_z C+\lambda(\lambda+2-a)C$. Let $t\downarrow0$. Since $a-2=k-4\ge-2$,
+neither root $0,a-2$ equals $\lambda$, hence $C=0$. By positivity in \eqref{zeroeq}, $\sigma=0$. For a
+continuous cutoff $0\le\chi_T\le1$ supported in $B_{2T}$ and equal to one on $B_T$, weak convergence and
+\eqref{eq:moment-tail} yield
+$$
+\limsup_i\int\frac{d\sigma_i}{(1+|y|)^{p+4}}
+\le \int\frac{\chi_T\,d\sigma}{(1+|y|)^{p+4}}+C T^{\alpha-s-2}
+\xrightarrow[T\to\infty]{}0 .
+$$
+Thus
+\begin{equation}\label{eq:moment-vanish}
+\int |v|^2(1+|y|)^{-p-4}\,d\mu_i(y)=o(\eps_i).
+\end{equation}
+
+\subsubsection{The first mode and the optimal plane}
+We next identify the first spherical mode. Set $M=\av{\theta F_i}$ and $B=\int
+v|(z,t\theta)-y|^{-p-2}\,d\mu_i(y)$. The exact identities
+$$
+\begin{aligned}
+p\av B&=M_t+(k-1)M/t+(t/b)\Delta_1 M,\\
+\Delta_1 M+(b/t)M_t&=(pb/t)\av{\theta(\theta\cdot B)}
+\end{aligned}
+$$
+follow from spherical integration by parts and \eqref{ang}. Indeed, set $\Delta_1=L_{k-1}-(k-1)t^{-2}$. Since
+$\Delta_{\sph^{k-1}}\theta=-(k-1)\theta$, we have
+$$
+\begin{aligned}
+\av{\nabla_w F_i}
+&=\av{\theta\,\partial_t F_i}+t^{-1}\av{\nabla_{\sph^{k-1}}F_i}
+=M_t+(k-1)M/t,\\
+\av{\nabla_w F_i}
+&=-pt\av{\theta G_i}+p\av B
+=-(t/b)\Delta_1 M+p\av B .
+\end{aligned}
+$$
+In the last line we used $\Delta F_i=pbG_i$. Equating these two expressions gives the first identity.
+Multiplying \eqref{ang} by $\theta$ and averaging gives the second.
+
+For $H=|z-u|^2+t^2+|v|^2$ set $B^0=\int vH^{-(p+2)/2}\,d\mu_i$. Support convergence on compact sets and the
+triangle inequality at infinity give $H-2t\theta\cdot v\gtrsim_{z,t}(1+|y|)^2$ on $\supp\mu_i$ for large $i$.
+By the mean value theorem, \eqref{eq:moment-vanish} and $\av{\theta\otimes\theta}=I/k$,
+$$
+\begin{aligned}
+|B-B^0|&\lesssim_{z,t}\int |v|^2(1+|y|)^{-p-4}\,d\mu_i=o(\eps_i),\\
+\av{\theta(\theta\cdot B)}&=B^0/k+o(\eps_i)=\av B/k+o(\eps_i).
+\end{aligned}
+$$
+Eliminating $p\av B$ in the two identities gives
+$$
+(k-1)\left(\Delta_1 M+\frac bt(M_t-M/t)\right)=o(\eps_i).
+$$
+Since $k>1$, divide by $(k-1)\eps_i$ and use $M/\eps_i\to-s c^{-s}t^{-s}h_1$ smoothly, where $h_1=\av{\theta
+h}$. The resulting equation is
+$$
+\left[L_{s+1}-(s+1)/t^2\right](t^{-s}h_1)=0.
+$$
+Set $f=th_1$. The preceding product rule gives both transformed equations explicitly,
+$$
+\begin{aligned}
+0&=\left[L_{s+1}-(s+1)t^{-2}\right](t^{-s-1}f)
+=t^{-s-1}L_{-1-s}f,\\
+0&=\left[L_{1-a}-(k-1)t^{-2}\right](t^{-1}f)
+=t^{-1}L_{-1-a}f .
+\end{aligned}
+$$
+The second line is the degree-one projection of \eqref{H}, with $k=a+2$. Subtracting the two equations after
+removing the powers of $t$ gives $(a-s)f_t/t=0$. Hence $f$ is independent of $t$.
+
+For the remaining modes use
+$$
+(H-2t\theta\cdot v)^{-p/2}=H^{-p/2}
++pt(\theta\cdot v)H^{-(p+2)/2}
++O_{z,t}(|v|^2(1+|y|)^{-p-4}).
+$$
+The first two terms have degree at most one in $\theta$. By \eqref{eq:moment-vanish} the integrated remainder
+is uniformly $o(\eps_i)$, so every higher mode of $h$ vanishes. It follows that $h_0$ and $th_1$ are entire
+harmonic functions of $z$. Taking $t=\max(1,|z|)$ in \eqref{growth} bounds their growth by powers $\alpha$ and
+$1+\alpha$. For $R>2(1+|z|)$, interior estimates give
+$$
+|\nabla_z h_0(z)|+|\nabla_z^2 f(z)|
+\lesssim R^{-1}\sup_{B(z,R)} |h_0|+R^{-2}\sup_{B(z,R)}|f|
+\lesssim R^{\alpha-1}\longrightarrow0.
+$$
+Reconstructing the first harmonic gives, with the factor $k$ absorbed into $B_0,B_1$, $h=h_0+k\theta\cdot
+h_1=A+\theta\cdot(B_0+B_1z)/t$.
+
+Set $P_i'=\{w=-\eps_i(B_0+B_1z)\}$ and $c_i'=c_i e^{\eps_i A}$. These parameters are admissible for large $i$
+since $x_i\to0$ and $c$ is interior. Writing $b_i=w+\eps_i(B_0+B_1z)$ gives
+$$
+\begin{aligned}
+\dist((z,w),P_i')^2
+&=\min_{u\in\R^d}\left(|u|^2+|b_i+\eps_i B_1u|^2\right)\\
+&=b_i^T(I+\eps_i^2 B_1 B_1^T)^{-1}b_i .
+\end{aligned}
+$$
+Indeed the minimizer satisfies $(I+\eps_i^2 B_1^T B_1)u=-\eps_i B_1^T b_i$. The moving test annuli $\mathcal
+A(x_i,1,P_i')$ lie in a fixed compact subset of $t>0$. Uniformly there,
+$$
+\begin{aligned}
+c_i'\dist((z,w),P_i')
+&=c_i t\left(1+\eps_i A+\eps_i\theta\cdot(B_0+B_1z)/t\right)
++O(\eps_i^2)\\
+&=c_i t\exp(\eps_i h_i)+o(\eps_i)=D_i+o(\eps_i).
+\end{aligned}
+$$
+This contradicts minimality of $\eps_i$ and proves Proposition~\ref{improve}.
+
+\section{Regular patches and the density equation}\label{sec:patches}
+The decay of the approximation error gives a graph with a continuous density. We use successive normal moments
+to determine its mean curvature and the equation for the density.
+
+\subsection{Graph representation and density}
+Fix $\alpha\in(1/2,1)$ once and for all. A point is called regular if it lies in an open patch of embedded
+$C^{1,\alpha}$ support carrying a positive $C^\alpha$ density.
+\begin{lemma}\label{regular}
+A point with $e(x,R)<\eps_0$ for some $R$ is regular. Every regular point has $e(x,r)\to0$ as $r\downarrow0$.
+If solutions converge and the limiting center satisfies $e(0,R)<\eps_0$, the densities at convergent centers
+tend to the limiting density.
+\end{lemma}
+\begin{proof}
+Normalize $R=1$. Continuity and Proposition~\ref{improve} give $e(y,r)\le r^\alpha$ near $x$ for small $r$.
+Write $c_r,\Pi_r,a_r$ for the minimizing coefficient, normal projection and normal offset relative to $y$.
+Comparison at successive dyadic scales gives
+$$
+|c_r-c_{r/2}|+\|\Pi_r-\Pi_{r/2}\|+r^{-1}|a_r-a_{r/2}|\lesssim r^\alpha .
+$$
+Since $|a_r|\le r/4$, summation yields limits $c(y),\Pi_{P_y}$ with $P_y=y+\ker\Pi_{P_y}$ and
+$$
+\begin{aligned}
+|c_r-c(y)|+\|\Pi_r-\Pi_{P_y}\|&\lesssim\sum_{j\ge0}(2^{-j}r)^\alpha
+\lesssim r^\alpha,\\
+|a_r|&\le\sum_{j\ge0}|a_{2^{-j}r}-a_{2^{-j-1}r}|
+\lesssim\sum_{j\ge0}(2^{-j}r)^{1+\alpha}\lesssim r^{1+\alpha}.
+\end{aligned}
+$$
+Comparison at ratios in $[1/2,2]$ covers intermediate radii. At $r=20|y-y'|$ it gives
+$$
+|c(y)-c(y')|+\|\Pi_{P_y}-\Pi_{P_{y'}}\|\lesssim |y-y'|^\alpha,
+\quad \dist(y',P_y)\lesssim |y-y'|^{1+\alpha},
+$$
+where $\Pi$ denotes the normal projection of the direction space. Shrink the neighborhood so that
+$\|\Pi_{P_y}-\Pi_{P_x}\|\le1/8$. Then
+$$
+|\Pi_{P_x}(y'-y)|
+\le |y'-y|/8+C|y'-y|^{1+\alpha}\le |y'-y|/4
+$$
+on a smaller neighborhood. Thus the tangential projection $\pi$ onto $P_x$ is bi-Lipschitz. Moreover, locally
+uniformly in $y$, $\frac1r\sup_{B(y,r)}|\dist(\cdot,E)-\dist(\cdot,P_y)|\longrightarrow0$. Indeed any sequence
+violating this estimate has, after normalization, a flat subsequential limit by $e(y,r)\le r^\alpha$. The
+projection and offset bounds identify its plane with the limit of the rescaled $P_y$.
+
+For a target $z\in P_x$ start at $y=x$. If $h=|z-\pi y|>0$, lift $z$ to a point on $P_y$ at distance at most
+$2h$ from $y$. Bilateral approximation at scale $4h$ supplies $y'\in E$ within $h/2$ of this lift. Iterating
+with $y_0=x$ and $h_i=|z-\pi y_i|$ gives
+$$
+h_{i+1}\le h_i/2,\quad |y_{i+1}-y_i|\le 5h_i/2,\quad
+\sum_{i\ge0}|y_{i+1}-y_i|\le 5|z-x| .
+$$
+For $z$ close to $x$, the iterates stay in the neighborhood and converge to a point of $E$ projecting to $z$.
+Write the graph as $(z,f(z))$ and the slope of $P_y$ as $L_y$, $z=\pi y$. Since these slopes are bounded, the
+preceding distance and projection estimates imply
+$$
+\begin{aligned}
+|f(z')-f(z)-L_y(z'-z)|&\lesssim\dist(y',P_y)\lesssim |z'-z|^{1+\alpha},\\
+\|L_y-L_{y'}\|&\lesssim\|\Pi_{P_y}-\Pi_{P_{y'}}\|\lesssim |z-z'|^\alpha .
+\end{aligned}
+$$
+Hence $Df(z)=L_y$ and the graph is $C^{1,\alpha}$.
+
+By \eqref{ar} the measure has bounded density above and below on the graph. At a Lebesgue point the rescaled
+measure tends to the flat measure with that density. Consequently the continuous representative $\rho$ of the
+density with respect to $\HH^d$ is given by
+$$
+C_s\rho(y)=c(y)^{-s},\quad
+C_s=\int_{\R^d}(1+|u|^2)^{-(d+s)/2}\,du .
+$$
+In particular $\rho$ is positive and $C^\alpha$. Conversely, rescaling at a regular point gives convergence to
+the tangent plane with its constant density, and hence $e(x,r)\to0$.
+
+For a convergent sequence, the strict inequality at the limiting scale persists. Normalize and denote the
+limiting coefficients at scale zero by $c_i^*,c^*$. At fixed $r$ every cluster point of the minimizing
+coefficients $c_i(r)$ minimizes for the limit, hence lies within $Cr^\alpha$ of $c^*$. By the uniform dyadic
+bounds,
+$$
+\begin{aligned}
+\limsup_i|c_i^*-c^*|
+&\le\limsup_i |c_i^*-c_i(r)|+\limsup_i|c_i(r)-c^*|\\
+&\le 2Cr^\alpha .
+\end{aligned}
+$$
+First let $r\downarrow0$, then apply the continuous map $c\mapsto c^{-s}/C_s$ to obtain the asserted density
+convergence.
+\end{proof}
+
+\subsection{The first normal moment}
+On a regular patch $M$ take an interior point $x$ and a unit normal $\theta$ at $x$. Set
+$$
+Q=\frac{t^s}{C_s} F(x+t\theta),\quad
+J=\frac{p t^s}{C_s}\int \theta\cdot(y-x)|x+t\theta-y|^{-p-2}\,d\mu(y).
+$$
+The symbol $\nabla Q$ means the spatial gradient with the base tangent plane at $x$ fixed, so the factor $t^s$
+is differentiated using distance to this fixed plane. From \eqref{grad} we obtain
+\begin{equation}\label{first}
+Q_t=t\frac{|\nabla Q|^2}{sQ}-J .
+\end{equation}
+Indeed set $q=\nabla\log D$. Since the distance to the fixed plane has gradient $\theta$ at $x+t\theta$,
+\eqref{grad} gives
+$$
+\frac{\nabla Q}{sQ}=\frac{\theta}{t}-q,\quad
+\frac J{sQ}=|q|^2\theta\cdot(m-x)=t|q|^2-\theta\cdot q .
+$$
+The radial derivative is the component along $\theta$, so
+$$
+\frac{t|\nabla Q|^2}{s^2 Q^2}-\frac{J}{sQ}
+=\frac1t-2\theta\cdot q+t|q|^2-(t|q|^2-\theta\cdot q)
+=\frac{Q_t}{sQ}.
+$$
+This proves \eqref{first}.
+
+Let $\delta_x$ be distance to the fixed tangent plane $P_x$ and $B_t=B(x+t\theta,t/8)$. The model estimates in
+Lemma~\ref{regular} give
+$$
+\sup_{B_t}|D-c(x)\delta_x|\lesssim t^{1+\alpha},\quad
+D\sim\delta_x\sim t\quad\text{on }B_t .
+$$
+Apply interior estimates to the difference of the harmonic powers of $D/t,c(x)\delta_x/t$ (logarithms for
+$a=0$). Rescaling back gives $|\nabla D-c(x)\theta|\lesssim t^\alpha$ at $x+t\theta$. Thus
+$C_s\rho(x)=c(x)^{-s}$ implies, uniformly on compact subpatches,
+\begin{equation}\label{Qcontrol}
+Q=\rho(x)+O(t^\alpha),\quad |\nabla Q|=O(t^{\alpha-1}).
+\end{equation}
+
+Use a local graph $x=X(z)=(z,f(z))$ over a fixed $d$-plane. Write $g_z=DX(z)^T DX(z)$, $j_z=\sqrt{\det g_z}$,
+$P_z$ for the normal projection and $W_z(u)=P_z(X(z+u)-X(z))$. Thus $|W_z(u)|\lesssim |u|^{1+\alpha}$. We
+claim that with
+$$
+V(z,t)=\frac{p\,t^s}{k C_s}\int_{|u|<r_0}
+\frac{W_z(u)\rho(X(z+u))j_{z+u}}{(t^2+|X(z+u)-X(z)|^2)^{(p+2)/2}}\,du
+$$
+one has, for a fixed sufficiently small $r_0$,
+\begin{equation}\label{approach}
+\av{\theta Q}=tV+o(t),\quad \av{\theta J}=V+o(1)
+\end{equation}
+locally uniformly. Set $H=t^2+|X(z+u)-X(z)|^2$ and $q=\theta\cdot W_z(u)$. For small $r_0$,
+$$
+\frac{2t|q|}H\lesssim|u|^\alpha,\quad
+(H-2tq)^{-p/2}=H^{-p/2}\left(1+\frac{ptq}{H}
++O\left(\frac{t^2q^2}{H^2}\right)\right).
+$$
+By $\av\theta=0$ and $\av{\theta\otimes\theta}=P_z/k$, the linear term for $\av{\theta Q}/t$ and the constant
+kernel term for $\av{\theta J}$ both yield $V$. Their local remainders are bounded by
+$$
+\begin{aligned}
+C t^{s+1}\int_0^{r_0} h^{d+1+2\alpha}(t+h)^{-p-4}\,dh
+&\le C t^{2\alpha-1}
+\int_0^\infty \frac{a^{d+1+2\alpha}}{(1+a)^{p+4}}\,da
+=o(1).
+\end{aligned}
+$$
+The exponent at infinity is $2\alpha-s-3<-1$. Outside the graph neighborhood the constant angular term for
+$\av{\theta Q}$ cancels before division by $t$. The resulting differentiated kernel and the one for $J$ have
+integrable tails, giving $O(t^s)$ in both expressions.
+
+In the sense of distributions we have
+\begin{equation}\label{mean}
+V\longrightarrow \frac{\rho(X(z))}{2k}\,
+P_z\sum_{i,j}g_z^{ij}\partial_{ij}X(z).
+\end{equation}
+We specify the weak products in this formula. Fix $1/2<\beta<\alpha$ and work with tests supported on a
+compact subpatch, choosing $r_0$ so that all translations of length at most $r_0$ remain in a larger
+coordinate chart. For $f,\psi$ of class $C^\alpha$ there, with $\psi$ compactly supported, define the pairing
+with $\partial_i f$ on coordinate lines by the Young integral $\int\psi\,df$ \cite{Young}, and integrate over
+the transverse variables. This agrees with the distributional derivative on smooth tests by integration by
+parts.
+
+To check continuity, on a fixed interval take the left endpoint sum $S_l$ at mesh $2^{-l}$ after rescaling to
+unit length. For each interval $I$ in this subdivision write $a_I,m_I,b_I$ for its left endpoint, midpoint and
+right endpoint. Refining once gives
+$$
+\begin{aligned}
+S_{l+1}-S_l
+&=\sum_I(\psi(m_I)-\psi(a_I))(f(b_I)-f(m_I)),\\
+|S_{l+1}-S_l|&\le C2^l 2^{-2\beta l}
+\|f\|_{C^\beta}\|\psi\|_{C^\beta}.
+\end{aligned}
+$$
+Since $2\beta>1$, summing this bound and integrating over the transverse variables gives
+\begin{equation}\label{eq:weak-product}
+|\langle\partial_i f,\psi\rangle|
+\le C\|f\|_{C^\beta}\|\psi\|_{C^\beta}.
+\end{equation}
+Cover the test support by finitely many coordinate rectangles with closures in the chart and use a smooth
+partition of unity there. On each smaller rectangle a mollification or translation $f_h$ of $f\in C^\alpha$
+satisfies
+$$
+\|f_h-f\|_\infty\lesssim |h|^\alpha,\quad
+[f_h-f]_{C^\beta}
+\le C\|f_h-f\|_\infty^{1-\beta/\alpha}
+[f_h-f]_{C^\alpha}^{\beta/\alpha}\lesssim |h|^{\alpha-\beta}.
+$$
+This follows by taking the smaller of the uniform and H\"older bounds on each increment. Thus $C^\alpha$ data
+and tests admit $C^\beta$ approximation. In particular the products in \eqref{mean} are defined by
+$$
+\langle a\,\partial_{ij}X,\phi\rangle
+=\langle\partial_i(\partial_jX),a\phi\rangle,\quad
+|\langle a\,\partial_{ij}X,\phi\rangle|
+\lesssim\|\partial_jX\|_{C^\beta}\|a\phi\|_{C^\beta}.
+$$
+
+Freeze $\rho,j$ at $z$ and replace the squared chord by $u^Tg_z u$. The $C^\alpha$ bounds yield
+$$
+\begin{aligned}
+|\rho(X(z+u))j_{z+u}-\rho(X(z))j_z|&\lesssim |u|^\alpha,\\
+\left||X(z+u)-X(z)|^2-u^Tg_z u\right|&\lesssim |u|^{2+\alpha}.
+\end{aligned}
+$$
+The relative kernel error is $O(|u|^\alpha)$. Since $|W_z(u)|\lesssim|u|^{1+\alpha}$, the resulting error in
+$V$ is bounded by a constant times
+$$
+\begin{aligned}
+t^s\int_0^{r_0}h^{d+2\alpha}(t+h)^{-p-2}\,dh
+&\lesssim t^{2\alpha-1}+t^s\int_t^{r_0}h^{2\alpha-s-2}\,dh\\
+&\lesssim
+\begin{cases}
+t^{\min(s,2\alpha-1)}&s\ne2\alpha-1,\\
+t^s(1+|\log t|)&s=2\alpha-1.
+\end{cases}
+\end{aligned}
+$$
+Both expressions tend to zero because $s>0$ and $\alpha>1/2$. Since $P_z DX(z)=0$, subtract the linear term
+$DX(z)u$ before applying $P_z$. Set $u=tv$ and use the following identity, first on smooth approximations and
+then in distributions by \eqref{eq:weak-product},
+$$
+\frac{X(z+tv)-X(z)-tDX(z)v}{t^2}
+=\sum_{i,j}v_i v_j \int_0^1(1-\tau)
+\partial_{ij}X(z+\tau tv)\,d\tau .
+$$
+Testing the rescaled integral with a smooth compactly supported vector field $\phi$, the coefficient paired
+with a translated $\partial_{ij}X$, apart from the constant $p/(k C_s)$ and the factor $v_iv_j(1-\tau)$, is
+$$
+\psi_v(z)=\rho(X(z))j_z P_z\phi(z)(1+v^Tg_zv)^{-(p+2)/2}.
+$$
+Uniform ellipticity gives $|v|^2/(1+v^Tg_z v)\lesssim1$ and hence
+$$
+\|\psi_v\|_{C^\beta}\lesssim_\phi(1+|v|)^{-p-2},\quad
+|v_i v_j\langle\partial_{ij}X(\cdot+\tau tv),\psi_v\rangle|
+\lesssim_\phi |v|^2(1+|v|)^{-p-2}
+$$
+by \eqref{eq:weak-product} whenever $|tv|<r_0$. For fixed $v$ the translated first derivatives converge in
+$C^\beta$. Extend by zero outside $|tv|<r_0$ and use dominated convergence in $v,\tau$, since the radial tail
+is $O(|v|^{-s-1})$. The remaining integral is
+$$
+\int_{\R^d} v_i v_j (1+v^T g_z v)^{-(p+2)/2}\,dv
+= C_s g_z^{ij}/(p j_z)
+$$
+by the change $w=g_z^{1/2}v$. More explicitly, the Jacobian is $j_z^{-1}$, and the radial integral in these
+coordinates satisfies
+$$
+\begin{aligned}
+p\int_{\R^d}w_iw_j(1+|w|^2)^{-(p+2)/2}\,dw
+&=-\int_{\R^d}w_i\partial_j(1+|w|^2)^{-p/2}\,dw\\
+&=\delta_{ij}C_s .
+\end{aligned}
+$$
+The boundary term is $O(R^{-s})$. The two factors of $g_z^{-1/2}$ yield $g_z^{-1}$, and the coefficient of
+$P_z\partial_{ij}X$ becomes
+$$
+\frac{p\rho j_z}{kC_s}\frac{C_s g_z^{ij}}{p j_z}
+\int_0^1(1-\tau)\,d\tau=\frac{\rho}{2k}g_z^{ij}.
+$$
+This proves \eqref{mean}. The same majorant and \eqref{eq:weak-product} justify integration inside the pairing
+by smooth approximation.
+
+Set $V_0$ equal to the distribution on the right in \eqref{mean}. Multiply \eqref{first} by $\theta$, average
+and integrate in the radial variable. The initial value $\av{\theta\rho(x)}$ is zero, and \eqref{Qcontrol}
+bounds the gradient term at height $h$ by $Ch^{2\alpha-1}$. Hence in distributions
+$$
+\frac{\av{\theta Q(t)}}{t}
+=O(t^{2\alpha-1})-\frac1t\int_0^t\av{\theta J(h)}\,dh .
+$$
+One may first integrate from a positive height and let it tend to zero after testing, since \eqref{approach}
+and \eqref{mean} give a finite limit for each pairing with $\av{\theta J(h)}$. More precisely, for each
+compactly supported smooth vector test $\phi$,
+$$
+\begin{aligned}
+\lim_{t\downarrow0}\left\langle\frac{\av{\theta Q(t)}}{t},\phi\right\rangle
+&=\langle V_0,\phi\rangle,\\
+\lim_{t\downarrow0}\frac1t\int_0^t
+\left\langle\av{\theta J(h)},\phi\right\rangle\,dh
+&=\langle V_0,\phi\rangle .
+\end{aligned}
+$$
+The preceding radial identity equates the first limit to the negative of the second. Thus $V_0=0$.
+Approximation in $C^\beta$ extends the identity to compactly supported $C^\alpha$ tests by
+\eqref{eq:weak-product}. We may divide the test by the positive $\rho$ and obtain $P_z
+g_z^{ij}\partial_{ij}X=0$, with summation understood.
+
+\subsection{The minimal surface system}
+For a smooth graph set $X_i=\partial_i X$ and $Z=j^{-1}\partial_i(jg^{ij}X_j)$, summing repeated indices. The
+projection onto the normal space gives $PZ=P g^{ij}\partial_{ij}X$. For each tangent vector $X_l$, symmetry
+and differentiation of the determinant give
+$$
+\begin{aligned}
+Z\cdot X_l
+&=j^{-1}\partial_i(jg^{ij}g_{jl})-g^{ij} X_j\cdot\partial_i X_l\\
+&=\partial_l\log j-\tfrac12g^{ij}\partial_l g_{ij}=0.
+\end{aligned}
+$$
+Mollification gives $Z=P g^{ij}\partial_{ij}X$ also on this graph, since the metric, inverse and Jacobian
+converge in $C^\beta$ and \eqref{eq:weak-product} applies. Set $W^i=jg^{ij}\partial_j X$. For smooth compactly
+supported $\phi$, use the admissible $C^\alpha$ test $j\phi$ to obtain
+$$
+0=\langle Z,j\phi\rangle
+=\langle\partial_i W^i,j^{-1}j\phi\rangle
+=-\int W^i\partial_i\phi\,dz .
+$$
+Thus $\partial_i(jg^{ij}\partial_j X)=0$ in distributions.
+
+Write the graph over a tangent plane so that its slope is small. The vertical components $f$ solve the weak
+system $\Div \mathcal F(Df)=0$, where $\mathcal F(P)=\sqrt{\det(I+P^TP)}\,P(I+P^TP)^{-1}$. As $D\mathcal
+F(0)=I$, this derivative is uniformly positive definite on matrices of sufficiently small norm. For each
+coordinate direction $e$ the difference quotient $u=(f(\cdot+he)-f)/h$ solves $\Div(\mathcal A_h Du)=0$ with
+$$
+\mathcal A_h(z)=\int_0^1 D\mathcal F((1-\lambda)Df(z)+\lambda Df(z+he))
+\,d\lambda .
+$$
+The ellipticity constants and the $C^\alpha$ bounds are uniform for small $h$. Testing by $\eta^2u$ with a
+real compactly supported cutoff $\eta$ gives
+$$
+\begin{aligned}
+c\int\eta^2 |Du|^2\,dz
+&\le-2\int\eta\,\mathcal A_h Du\cdot(u\otimes D\eta)\,dz\\
+&\le \frac c2\int\eta^2|Du|^2\,dz+C\int|D\eta|^2|u|^2\,dz .
+\end{aligned}
+$$
+Thus $\int\eta^2|Du|^2\lesssim\|Df\|_\infty^2\int|D\eta|^2$ uniformly in $h$.
+
+On $B_R$ in a smaller chart set
+$$
+E(R)=\int_{B_R}|Du|^2,\quad \Psi(R)=\inf_{P\ {\rm constant}}\int_{B_R}|Du-P|^2.
+$$
+Freeze $\mathcal A_h$ at the center, obtaining $\mathcal A_0$. Solve $\Div(\mathcal A_0Dv)=0$ with $v=u$ on
+the boundary. Test by $u-v$ to get
+$$
+\begin{aligned}
+c\|D(u-v)\|_{L^2(B_R)}^2
+&\le\int_{B_R}(\mathcal A_0-\mathcal A_h)Du\cdot D(u-v)\\
+&\le CR^\alpha E(R)^{1/2}\|D(u-v)\|_{L^2(B_R)} .
+\end{aligned}
+$$
+This gives $\int_{B_R}|D(u-v)|^2\le CR^{2\alpha}E(R)$, also when $D(u-v)=0$. For this constant coefficient
+system, iterating the interior energy inequality on difference quotients and using Sobolev embedding on the
+unit ball gives after scaling
+$$
+\sup_{B_{R/2}}|Dv|^2\le CR^{-d}\int_{B_R}|Dv|^2,\quad
+\sup_{B_{R/2}}|D^2v|^2\le CR^{-d-2}\int_{B_R}|Dv-P|^2.
+$$
+The second estimate uses $v$ minus an affine map of slope $P$, also a solution. The first bound controls the
+energy on $B_{\theta R}$, and the second controls oscillation there by comparison with the central gradient.
+Adding back $u-v$, for $0<\theta<1/4$ we get
+$$
+\begin{aligned}
+E(\theta R)&\le C(\theta^d+R^{2\alpha})E(R),\\
+\Psi(\theta R)&\le C\theta^{d+2}\Psi(R)+CR^{2\alpha}E(R).
+\end{aligned}
+$$
+Choose $\theta$, then $R_0$, so $C(\theta^d+R_0^{2\alpha})\le\theta^{d-\alpha}$. Iteration at
+$R_j=\theta^jR_0$ gives
+$$
+E(R_j)\le\theta^{j(d-\alpha)}E(R_0),\quad R^{2\alpha}E(R)\lesssim R^{d+\alpha}
+\quad(R\le R_0).
+$$
+With $\nu=\alpha$, choose $\theta$ also satisfying $C\theta^{d+2}\le\theta^{d+\nu}/2$. Thus
+$$
+\begin{aligned}
+\frac{\Psi(R_{j+1})}{R_{j+1}^{d+\nu}}
+&\le\frac12\frac{\Psi(R_j)}{R_j^{d+\nu}}+C\theta^{-d-\nu}\\
+&\le 2^{-j-1}\frac{\Psi(R_0)}{R_0^{d+\nu}}+2C\theta^{-d-\nu}.
+\end{aligned}
+$$
+Monotonicity of $\Psi$ covers intermediate radii. To see the resulting Campanato estimate, write $P_{x,R}$ for
+the mean of $Du$ on $B(x,R)$. For $|y-x|\le R/2$ we have
+$$
+|P_{y,R/2}-P_{x,R}|
+\le |B(y,R/2)|^{-1/2}\|Du-P_{x,R}\|_{L^2(B(x,R))}
+\lesssim R^{\nu/2}.
+$$
+Sum first with $y=x$, then compare centers at $R=2|x-y|$. Monotonicity and the fixed-scale mean bound give the
+two successive estimates
+$$
+\begin{aligned}
+\nu=\alpha:\quad &\Psi(R)\lesssim R^{d+\alpha}
+\ \Longrightarrow\ \|Du\|_{C^{\alpha/2}}\lesssim1
+\ \Longrightarrow\ E(R)\lesssim R^d,\\
+\nu=2\alpha:\quad &R^{2\alpha}E(R)\lesssim R^{d+2\alpha}
+\ \Longrightarrow\ \Psi(R)\lesssim R^{d+2\alpha}
+\ \Longrightarrow\ \|Du\|_{C^\alpha}\lesssim1 .
+\end{aligned}
+$$
+In the second iteration shrink the chart and take $\theta$ smaller if needed, using $2\alpha<2$.
+
+All bounds are uniform in $h$. Passing to the limit in a smaller H\"older exponent and retaining the $\alpha$
+seminorm by lower semicontinuity gives $f\in C^{2,\alpha}$. For further differentiation the same estimate
+applies to $\Div(\mathcal A Du)=\Div H$ with $H\in C^\alpha$. In the comparison on $B_R=B(x,R)$ the additional
+term is bounded by
+$$
+\left|\int_{B_R}(H-H(x))\cdot D(u-v)\,dz\right|
+\le \frac c2\|D(u-v)\|_2^2+CR^{d+2\alpha}[H]_{C^\alpha}^2.
+$$
+Indeed, for $|\gamma|=l\ge1$, differentiation gives
+$$
+\Div\left(D\mathcal F(Df)D\partial^\gamma f\right)=\Div H_\gamma,\quad
+H_\gamma=D\mathcal F(Df)D\partial^\gamma f-\partial^\gamma(\mathcal F(Df)).
+$$
+The highest derivatives cancel, so $H_\gamma$ involves derivatives of $f$ only through order $l$. If $f\in
+C^{l+1,\alpha}$, both $H_\gamma$ and $D\mathcal F(Df)$ are $C^{1,\alpha}$. Writing $\Delta_h$ for the
+difference quotient in direction $e$, the new right hand side under the divergence is $\Delta_h H_\gamma-
+\Delta_h(D\mathcal F(Df))\,D\partial^\gamma f(\cdot+he)$, uniformly bounded in $C^\alpha$. This proves $f\in
+C^{l+2,\alpha}$ by the same estimates and gives smoothness by induction. The vanishing normal trace above thus
+says that $M$ is a smooth minimal submanifold.
+
+\subsection{The density equation}\label{sec:density}
+The next two terms of the normal averages relate the density to curvature. For small $s$ the far part of the
+integral defining $Q$ need not be $o(t^2)$. We use the adjacent exponent $s+2$ to obtain the second order
+expansion.
+
+\subsubsection{First derivatives of the density}
+Let $A$ be the second fundamental form of the smooth minimal patch $M$. For $y=x+u+v(u)$ in tangent
+coordinates, the normal graph and area factor satisfy
+$$
+v(u)=\tfrac12 A(u,u)+O(|u|^3),\quad
+j(u)=1+\tfrac12\sum_j|A(u,e_j)|^2+O(|u|^3).
+$$
+Write $\nabla_{\mathrm{ang}}$ for the physical angular component of the gradient. Uniformly on compact
+subpatches we have
+\begin{equation}\label{Jorder}
+|J|+|\nabla_{\mathrm{ang}}Q|\lesssim
+\begin{cases}
+t^\alpha&s>\alpha,\\
+t^\alpha(1+|\log t|)&s=\alpha,\\
+t^s&s<\alpha.
+\end{cases}
+\end{equation}
+Indeed the respective numerators contain $\theta\cdot v$ and the normal projection of $v$ perpendicular to
+$\theta$. With constant density and radial denominator the leading term cancels, since
+$$
+\int_{\sph^{d-1}} A(h\xi,h\xi)\,d\xi
+=\frac{|\sph^{d-1}|h^2}{d}\tr A=0,\quad
+\frac{|v|^2+2t|v|}{t^2+|u|^2}\lesssim |u| .
+$$
+The graph and area errors, the denominator change, the $C^\alpha$ variation of $\rho$ and the distant integral
+therefore give
+$$
+\begin{aligned}
+|J|+|\nabla_{\mathrm{ang}}Q|
+&\lesssim t^s\left(1+\int_{|u|<r_0}
+\frac{|u|^{2+\alpha}}{(t+|u|)^{p+2}}\,du\right)\\
+&\lesssim t^s+t^\alpha+t^s\int_t^{r_0}h^{\alpha-s-1}\,dh .
+\end{aligned}
+$$
+Evaluating the last integral yields \eqref{Jorder}, in particular $|t\nabla_{\mathrm{ang}}Q|=O(t^{1+\beta})$
+for $0<\beta<\min(s,\alpha)$.
+
+Choose $0<\gamma<\min(2\alpha-1,s,\alpha)$. By \eqref{first}, \eqref{Qcontrol} and \eqref{Jorder},
+$Q_t=O(t^\gamma)$ and hence $Q=\rho(x)+O(t^{1+\gamma})$. Take a smooth orthonormal frame of the normal bundle
+locally. For a unit normal field $\theta(x)$ with constant coefficients in this frame, set
+$q_t(x)=Q(x,t,\theta(x))$. The kernel derivative bounds and smoothness of the graph give $\|D^m
+q_t\|_\infty\le C_m t^{-m}$ in local coordinates, uniformly in the unit coefficients. For $t/2\le t'\le t$ set
+$f=q_t-q_{t'}$. Interior interpolation on a smaller patch yields
+$$
+\begin{aligned}
+\|Df\|_\infty
+&\le C_m\left(\|f\|_\infty+
+\|f\|_\infty^{1-1/m}\|D^m f\|_\infty^{1/m}\right)\\
+&\le C_m t^{(1+\gamma)(1-1/m)-1}.
+\end{aligned}
+$$
+Choose $m>(1+\gamma)/\gamma$ and set $\xi=\gamma-(1+\gamma)/m>0$. Telescoping the derivative differences
+yields
+$$
+\sup_{l\ge1}\|Dq_t-Dq_{2^{-l}t}\|_\infty
+\le C_m\sum_{j\ge0}(2^{-j}t)^\xi
+=\frac{C_m t^\xi}{1-2^{-\xi}} .
+$$
+Intermediate heights satisfy the same interpolation bound, so $q_t\to\rho$ locally in $C^1$. For a unit
+tangent $e$ we have $\theta\cdot(e+tD_e\theta)=0$, hence
+$$
+\begin{aligned}
+D_eq_t&=\nabla Q\cdot(e+tD_e\theta)=e\cdot\nabla Q+O(t^\alpha),\\
+|\nabla Q-\nabla_M\rho|&\le|\nabla_M(q_t-\rho)|+O(t^\alpha)
++|Q_t|+|\nabla_{\mathrm{ang}}Q|=o(1)
+\end{aligned}
+$$
+uniformly on compact subpatches by \eqref{Qcontrol} and \eqref{Jorder}.
+
+\subsubsection{Curvature in the averaged radial derivative}
+We next claim
+\begin{equation}\label{J}
+\lim_{t\downarrow0}t^{-1}\av J=\frac{\rho}{2k}|A|^2 .
+\end{equation}
+Expand the kernel in $J$ to first order in $2t\theta\cdot v$. The constant term vanishes. The remaining
+leading integral is
+$$
+\frac{p(p+2)t^s}{k C_s}\int_{|u|<r_0}
+\frac{|v(u)|^2\rho(y)j(u)}
+{(t^2+|u|^2+|v(u)|^2)^{(p+4)/2}}\,du .
+$$
+Because $|v(u)|\lesssim |u|^2$, the relative remainder is $O(t)$. Angular cancellation bounds the distant
+contribution by $O(t^s)$. After $u=tz$, the majorant $C|z|^4(1+|z|^2)^{-(p+4)/2}$ has radial tail
+$O(|z|^{-s-1})$. Thus dominated convergence applies locally uniformly. Set $H_q(z)=(1+|z|^2)^{-q/2}$.
+Integration by parts gives
+$$
+\partial_iH_q=-qz_iH_{q+2},\quad
+p\int z_i z_jH_{p+2}\,dz=C_s\delta_{ij},\quad
+\int \partial_i(z_jz_lz_m H_{p+2})\,dz=0 .
+$$
+Combining these identities yields
+\begin{equation}\label{four}
+\int z_i z_j z_l z_m(1+|z|^2)^{-(p+4)/2}\,dz
+=\frac{C_s}{p(p+2)}
+(\delta_{ij}\delta_{lm}+\delta_{il}\delta_{jm}+\delta_{im}\delta_{jl}).
+\end{equation}
+Both boundary terms at radius $R$ are $O(R^{-s})$. Write $A_{ij}=A(e_i,e_j)$ for the normal vectors in a
+tangent orthonormal frame. The three contractions in \eqref{four} give
+$$
+\begin{aligned}
+\frac{p(p+2)}{4C_s}\int |A(z,z)|^2 H_{p+4}(z)\,dz
+&=\frac14\sum_{i,j}(A_{ii}\cdot A_{jj}
++|A_{ij}|^2+A_{ij}\cdot A_{ji})\\
+&=\frac{|\tr A|^2+2|A|^2}{4}=\frac{|A|^2}{2}.
+\end{aligned}
+$$
+Restoring the density and the factor $1/k$ gives \eqref{J} locally uniformly. Averaging \eqref{first},
+dividing by $t$ and integrating the resulting derivative estimate from zero gives
+\begin{equation}\label{T}
+t^{-1}\partial_t\av Q\longrightarrow
+B=\frac{|\nabla_M\rho|^2}{s\rho}-\frac{\rho|A|^2}{2k},
+\quad \av Q=\rho+\tfrac12t^2 B+o(t^2).
+\end{equation}
+
+\subsubsection{The adjacent exponent and the weak equation}
+Write $Q_{s+2}$ for $Q$ formed with $s+2$ in place of $s$. Since the boundary term for $\Div(zH_p)$ is
+$O(R^{-s})$, we have
+$$
+0=dC_s-p\int |z|^2 H_{p+2}(z)\,dz
+=dC_s-p(C_s-C_{s+2}) .
+$$
+Thus $pC_{s+2}=sC_s$. Differentiation of the kernel gives
+$$
+(t\partial_t-s)Q
+=-\frac{p t^{s+2}}{C_s}G+tJ
+=-\frac{pC_{s+2}}{C_s}Q_{s+2}+tJ .
+$$
+Averaging yields
+\begin{equation}\label{eq:adjacent-powers}
+(t\partial_t-s)\av Q=-s\av{Q_{s+2}}+t\av J .
+\end{equation}
+This identity uses only the integral formula for the higher power. We need the following expansion in
+distributions on $M$, with respect to its area measure,
+\begin{equation}\label{higher}
+\av{Q_{s+2}}=\rho+t^2\left(
+\frac{\Delta_M\rho}{2s}+\frac{\rho|A|^2}{4s}
++\frac{\rho|A|^2}{4k}\right)+o(t^2).
+\end{equation}
+
+Fix a relatively compact coordinate neighborhood and restrict $x$ to a smaller one. Contributions from outside
+the larger patch are $O(t^{s+2})$ by the positive distance and \eqref{ar}. In the patch split the density into
+$\rho(x)$ and $\rho(y)-\rho(x)$. For the constant term divide temporarily by $\rho(x)$. The flat kernel
+$$
+K_t^0(u)=\frac{t^{s+2}}{C_{s+2}}(t^2+|u|^2)^{-(p+2)/2}
+$$
+satisfies, by scaling and $p C_{s+2}=s C_s$,
+$$
+\int K_t^0\,du=1,\quad
+\int u_i u_j K_t^0(u)\,du=\frac{C_s t^2\delta_{ij}}{pC_{s+2}}
+=\frac{t^2}{s}\delta_{ij},\quad
+\int_{|u|\ge r_0}K_t^0\,du=O(t^{s+2}).
+$$
+Thus the area term contributes $|A|^2/(2s)$ to the coefficient of $t^2$. Set $H=t^2+|u|^2$. In the Taylor
+expansion of $(1+(|v|^2-2t\theta\cdot v)/H)^{-(p+2)/2}$ the linear angular term averages to zero. The $|v|^2$
+term and the squared angular term give, after division by $t^2$,
+$$
+-\frac{p+2}{8C_{s+2}}
+\int\frac{|A(z,z)|^2\,dz}{(1+|z|^2)^{(p+4)/2}},
+\quad
+\frac{(p+2)(p+4)}{8k C_{s+2}}
+\int\frac{|A(z,z)|^2\,dz}{(1+|z|^2)^{(p+6)/2}}.
+$$
+Apply \eqref{four} and its version with $p$ replaced by $p+2$. The three coefficients, including the area
+factor, then add up to
+$$
+\begin{aligned}
+\frac{|A|^2}{2s}
+-\frac{p+2}{8C_{s+2}}\frac{2C_s|A|^2}{p(p+2)}
++\frac{(p+2)(p+4)}{8kC_{s+2}}\frac{2C_{s+2}|A|^2}{(p+2)(p+4)}
+&=\frac{|A|^2}{2s}-\frac{|A|^2}{4s}+\frac{|A|^2}{4k}\\
+&=\frac{|A|^2}{4s}+\frac{|A|^2}{4k}.
+\end{aligned}
+$$
+To justify the limits, observe that
+$$
+\frac{|v|^2}{H}+\frac{t^2|v|^2}{H^2}\le C|u|^2 .
+$$
+After angular averaging the relative change of the kernel, including the area factor, is therefore at most
+$C|u|^2$. Upon setting $u=tz$ and dividing by $t^2$ the difference is dominated by the integrable $C|z|^2
+H_{p+2}(z)$. The displayed limits follow from the pointwise Taylor expansion and dominated convergence. Their
+sum with the area correction gives the two curvature terms of \eqref{higher}.
+
+We treat the variable density without differentiating it twice. Write $dS=d\HH^d\lfloor M$ and take $\phi\in
+C_c^\infty(M)$ supported strictly inside a larger relatively compact patch $M_0$. A partition of unity reduces
+to one graph. In the integral against $\phi(x)(\rho(y)-\rho(x))$ we replace the angular average of the kernel
+at $x+t\theta$ by the symmetric kernel
+$$
+\widetilde K_t(x,y)=
+\frac{t^{s+2}}{C_{s+2}}(t^2+|x-y|^2)^{-(p+2)/2}.
+$$
+Write $K_t$ for the angular average. The normal component of $y-x$ is $O(|x-y|^2)$ and the linear angular term
+averages to zero. Near the diagonal the kernel error and its integral after $u=tz$ satisfy
+$$
+\begin{aligned}
+|K_t-\widetilde K_t|&\lesssim |x-y|^2\widetilde K_t,\\
+t^{-2}\int_{\rm near}|K_t-\widetilde K_t|\,|\rho(y)-\rho(x)|\,dS(y)
+&\lesssim\int_{\R^d}|z|^2H_{p+2}(z)\,\omega_\rho(Ct|z|)\,dz=o(1),
+\end{aligned}
+$$
+where $\omega_\rho$ is a bounded modulus of continuity on the patch. The distant error is $O(t^s)$ after
+division. Exchanging $x,y$ on $M_0\times M_0$ gives the normalized variable contribution
+$$
+-\frac{1}{2t^2}\iint_{M_0\times M_0}
+(\rho(y)-\rho(x))(\phi(y)-\phi(x))
+\widetilde K_t(x,y)\,dS(y)\,dS(x)+o(1).
+$$
+For $f=\rho,\phi$ the $C^1$ bound in tangent coordinates gives
+$$
+\frac{f(x+tz+v(tz))-f(x)}t\longrightarrow\nabla_M f(x)\cdot z,\quad
+\left|\frac{f(x+tz+v(tz))-f(x)}t\right|\lesssim |z|.
+$$
+Since $\phi$ vanishes near $\partial M_0$, the diagonal part stays on a compact subpatch. Dominated
+convergence and the second moment give
+$$
+-\frac{1}{2s}\int_M\nabla_M\rho\cdot\nabla_M\phi\,dS
+=\frac{1}{2s}\langle\Delta_M\rho,\phi\rangle.
+$$
+This proves \eqref{higher}.
+
+Use the derivative limit and the expansion in \eqref{T} separately in \eqref{eq:adjacent-powers}. By
+\eqref{higher} and \eqref{J}, after cancelling the constant terms and dividing by $t^2$ we obtain
+$$
+\frac{2-s}{2} B
+=-\frac12\Delta_M\rho-\frac{\rho|A|^2}{4}
+-\frac{s\rho|A|^2}{4k}+\frac{\rho|A|^2}{2k}.
+$$
+After moving the terms to the left and multiplying by two, the curvature coefficient contributed by $B$ and
+the three explicit terms is
+$$
+-\frac{2-s}{2k}+\frac12+\frac{s}{2k}-\frac1k
+=\frac{k+2s-4}{2k}.
+$$
+Inserting the remaining part of $B$ from \eqref{T} yields
+$$
+\Delta_M\rho+\frac{2-s}s\frac{|\nabla_M\rho|^2}{\rho}
++\frac{k+2s-4}{2k}\rho|A|^2=0.
+$$
+Since $\rho$ is positive and $C^1$, we can test this equation with $(2/s)\rho^{2/s-1}\phi$ by $C^1$
+approximation on compact subpatches. Set $m=2/s$. The weak chain rule gives
+$$
+\begin{aligned}
+\Delta_M(\rho^m)
+&=m\rho^{m-1}\Delta_M\rho
++m(m-1)\rho^{m-2}|\nabla_M\rho|^2\\
+&=m\rho^{m-1}\left(\Delta_M\rho+
+\frac{2-s}{s}\frac{|\nabla_M\rho|^2}{\rho}\right).
+\end{aligned}
+$$
+Substituting the equation for $\rho$ gives
+\begin{equation}\label{density}
+\Delta_M(\rho^{2/s})+
+\frac{k+2s-4}{ks}|A|^2\rho^{2/s}=0.
+\end{equation}
+In coordinates the principal coefficient matrix is $jg^{ij}$ and the potential is $j(k+2s-4)|A|^2/(ks)$. They
+are smooth, with the former uniformly elliptic on compact subpatches. Interior elliptic regularity therefore
+gives $\rho^{2/s}\in C^\infty$, hence $\rho\in C^\infty$ by positivity.
+
+\section{Heat comparison and the minimum of the density}\label{sec:heat}
+For $s<2$ the coefficient of curvature in \eqref{density} need not be positive. We obtain a lower bound for
+$F$ by comparing the ambient heat flow from the regular part with the normal Gaussian for a plane.
+
+\subsection{The Gaussian comparison}
+Let $M$ be the regular part and $\sigma=\HH^d\lfloor M$. For $X\notin E$, every nearest point $y$ is an
+exterior contact. Lemma~\ref{contact}, compactness and Lemma~\ref{regular} give
+$$
+\text{all blow-ups at }y\text{ are flat}\quad\Longrightarrow\quad
+\lim_{r\downarrow0} e(y,r)=0\quad\Longrightarrow\quad y\in M .
+$$
+No restriction on $\mu(E\setminus M)$ is needed. Set
+$$
+K_h(X)=(4\pi h)^{-n/2}e^{-|X|^2/(4h)},\quad
+H_h(X)=(4\pi h)^{-k/2}e^{-\delta(X)^2/(4h)}.
+$$
+\begin{lemma}\label{heat}
+For $h>0$ one has $K_h*\sigma\ge H_h$ on $\R^n$. Unless $E$ is a plane the inequality is strict everywhere.
+\end{lemma}
+\begin{proof}
+First,
+\begin{equation}\label{lap}
+\Delta\delta^2\le 2k
+\end{equation}
+in distributions. Set $f=\delta^2$. Since $f(X)-|X|^2=\inf_{y\in E}(|y|^2-2X\cdot y)$ is concave, each
+centered second difference quotient of $f$ in a unit direction is at most two. For $X\notin E$ choose any
+nearest point $y\in M$. Write $\Pi_T,\Pi_N$ for the projections at $y$. Then $X-y$ is normal. Using the point
+of the local graph of $M$ with tangent coordinate $\Pi_T\xi$ gives
+$$
+\begin{aligned}
+f(X+\xi)&\le f(X)+2(X-y)\cdot\xi+|\Pi_N\xi|^2\\
+&\quad -(X-y)\cdot A_y(\Pi_T\xi,\Pi_T\xi)+o(|\xi|^2).
+\end{aligned}
+$$
+Take $\xi=\pm h e_i$ and sum over the coordinate vectors. In any orthonormal tangent frame $\{T_j\}$ we have
+$$
+\begin{aligned}
+\sum_i|\Pi_N e_i|^2&=\tr\Pi_N=k,\\
+\sum_i A_y(\Pi_T e_i,\Pi_T e_i)
+&=\sum_{j,l}A_y(T_j,T_l)\sum_i(e_i\cdot T_j)(e_i\cdot T_l)
+=\tr A_y=0 .
+\end{aligned}
+$$
+Hence the sum $\Delta_h f$ of the centered second difference quotients has upper limit at most $2k$ off $E$.
+Since $\Delta_h f\le2n$ everywhere and $E$ is Lebesgue null, reverse Fatou applied to a nonnegative smooth
+compact test $\phi$ gives
+$$
+\int f\Delta\phi=\lim_{h\to0}\int\phi\Delta_h f\le2k\int\phi .
+$$
+This proves \eqref{lap} without requiring uniqueness of the nearest point.
+
+Almost everywhere $|\nabla\delta^2|^2=4\delta^2$ by differentiability of distance and comparison along a
+shortest segment. Hence
+\begin{equation}\label{heatdefect}
+(\partial_h-\Delta)H_h=-\frac{H_h}{4h}\,(2k-\Delta\delta^2)\le0.
+\end{equation}
+Indeed the chain rule gives
+$$
+(\partial_h-\Delta)H_h=
+H_h\left(-\frac{k}{2h}+\frac{\Delta f}{4h}
++\frac{f}{4h^2}-\frac{|\nabla f|^2}{16h^2}\right).
+$$
+Let $\lambda=2k\,dX-\Delta f\ge0$ by \eqref{lap}. For mollifications $f_\eps$, local uniform convergence of
+$f_\eps$, strong $L^2_{\rm loc}$ convergence of gradients and local weak measure convergence of $\Delta
+f_\eps$ justify the chain rule on positive time intervals. With $0\le\chi_R\le1$ supported on $B_{2R}$, equal
+to one on $B_R$ and $|\Delta\chi_R|\lesssim R^{-2}$, we have for $R\ge1$
+$$
+\lambda(B_R)\le 2k\int\chi_R-\int f\Delta\chi_R
+\lesssim R^n+R^{-2}\int_{B_{2R}}(1+|X|)^2\,dX\lesssim R^n .
+$$
+
+Fix $0<\tau<h$. For $\tau\le v\le h-\eta$ the heat equation for $K$ and \eqref{heatdefect} give
+$$
+\begin{aligned}
+\frac{d}{dv}(K_{h-v}*H_v)
+&=-(\Delta K_{h-v})*H_v+K_{h-v}*\partial_v H_v\\
+&=K_{h-v}*((\partial_v-\Delta)H_v)
+=-K_{h-v}*\left(\frac{H_v}{4v}\lambda\right).
+\end{aligned}
+$$
+Gaussian decay, polynomial growth of $\lambda$ and boundedness of $H_v$ allow removal of spatial cutoffs. As
+$\eta\downarrow0$,
+$$
+K_\eta*H_{h-\eta}\longrightarrow H_h,\quad
+\int_\tau^{h-\eta}K_{h-v}*\left(\frac{H_v}{4v}\lambda\right)\,dv
+\uparrow\int_\tau^hK_{h-v}*\left(\frac{H_v}{4v}\lambda\right)\,dv
+$$
+by local uniform continuity and positivity. Integrating in $v$ gives
+\begin{equation}\label{eq:heat-source}
+K_{h-\tau}*H_\tau-H_h
+=\int_\tau^h K_{h-v}*\left(\frac{H_v}{4v}\lambda\right)\,dv\ge0 .
+\end{equation}
+
+We verify the sharp initial upper bound. Map the normal bundle of $M$ to $\R^n$ by $(y,v)\mapsto y+v$ on the
+closed relative subset where $\delta(y+v)=|v|$. It covers $\R^n\setminus E$. Its Jacobian relative to
+$d\sigma(y)\,dv$ is $\det(I-A_v)$, where $\langle A_v e,e\rangle=v\cdot A_y(e,e)$ denotes the quadratic form
+of the shape operator. Indeed the derivatives in the fiber are an orthonormal normal frame and the tangential
+block in base directions is $I-A_v$. The nearest point condition gives
+$$
+0\le |v-u-A_y(u,u)/2+O(|u|^3)|^2-|v|^2
+=\langle(I-A_v)u,u\rangle+O_v(|u|^3)
+$$
+for small tangent $u$. Hence $I-A_v$ is positive semidefinite. Its trace is $d-v\cdot\tr A_y=d$. Applying the
+arithmetic and geometric mean inequality to its eigenvalues gives
+$$
+0\le\det(I-A_v)\le\left(\frac{\tr(I-A_v)}d\right)^d=1 .
+$$
+Partition the normal bundle measurably into countably many pieces in relatively compact smooth charts. In
+chart coordinates the normal map is Lipschitz on each such piece. The area formula \cite[3.2.3]{Fed} counts
+each exterior point at least once. Keeping this multiplicity, bounding the Jacobian by one, then extending the
+integral to all normal vectors gives for $\psi\ge0$
+$$
+\int \psi H_\tau\le
+\int_M\int_{N_y M} \psi(y+v)(4\pi\tau)^{-k/2}e^{-|v|^2/(4\tau)}
+\,dv\,d\sigma(y).
+$$
+For $\psi=K_{h-\tau}(X-\cdot)$ set $v=\sqrt\tau w$. Dominated convergence gives the limit $K_h*\sigma(X)$ on
+the right as $\tau\downarrow0$. Indeed $\sigma\lesssim\mu$ by \eqref{ar} and
+$$
+\frac{|X-y-\sqrt{\tau}w|^2}{4(h-\tau)}+\frac{|w|^2}4
+\ge\frac{|X-y|^2}{8h}+\frac{|w|^2}6
+\quad(0<\tau<h/4).
+$$
+
+Combining this upper bound with \eqref{eq:heat-source} and letting $\tau\downarrow0$ proves $K_h*\sigma\ge
+H_h$. If $\lambda\ne0$, then
+$$
+(K_h*\sigma)(X)-H_h(X)
+\ge\int_{h/4}^{h/2}\int K_{h-v}(X-Y)\frac{H_v(Y)}{4v}\,d\lambda(Y)\,dv>0 .
+$$
+Indeed this interval is retained for every $\tau<h/4$, and both kernels are strictly positive.
+
+If $\lambda=0$, then $g=f-(k/n)|X|^2$ is entire harmonic. For fixed $X$, $|\nabla^3 g(X)|\lesssim
+R^{-3}\sup_{B(X,R)}|g|\lesssim_X R^{-1}\to0$. Thus $f$ is a nonnegative quadratic polynomial. At any zero
+$x_0$ its linear term vanishes, so
+$$
+f(X)=(X-x_0)^TA(X-x_0),\quad A\ge0,\quad E=x_0+\ker A .
+$$
+Hence $E$ is a plane.
+\end{proof}
+
+\subsection{A strict lower bound for the potential}
+If the regular density is everywhere at least $\rho_*>0$, then $\mu\ge\rho_*\sigma$. For $X\notin E$,
+integration of Lemma~\ref{heat} against $h^{(k-s)/2-1}\,dh$ yields
+\begin{equation}\label{strict}
+F(X)\ge C_s\rho_*\delta(X)^{-s}.
+\end{equation}
+Indeed, Tonelli's theorem and the change $u=R^2/(4h)$ give for $R>0$
+$$
+\int_0^\infty h^{(k-s)/2-1}(4\pi h)^{-n/2}e^{-R^2/(4h)}\,dh
+=(4\pi)^{-n/2}4^{p/2}\Gamma(p/2) R^{-p}.
+$$
+For $H_h$ replace $n,p,R$ by $k,s,\delta(X)$. The ratio of the constants is
+$\pi^{d/2}\Gamma(s/2)/\Gamma(p/2)=C_s$, also obtained by integrating over a plane. These integrals are finite
+for $X\notin E$ and $s>0$. If $E$ is nonflat, $K_h*\sigma-H_h$ is strictly positive and continuous on any
+closed bounded ball times $[1,2]$, including points of $E$. Continuity follows from Gaussian domination and
+the mass bound. Write $m_B>0$ for the minimum on $\overline B\times[1,2]$ and
+$c_{n,p}=(4\pi)^{-n/2}4^{p/2}\Gamma(p/2)$. For $X\in B\setminus E$, keeping just this time interval in the
+difference gives
+$$
+F(X)-C_s\rho_*\delta(X)^{-s}
+\ge\frac{\rho_*m_B}{c_{n,p}}\int_1^2 h^{(k-s)/2-1}\,dh>0.
+$$
+The lower bound is uniform as $X$ approaches $E$ within $B$.
+
+\subsection{Normalization at a minimum}\label{sec:minimum}
+We choose a scale that preserves both nonflatness and regularity of the minimizing point under passage to a
+limit.
+
+\begin{proof}[Proof of Theorem~\ref{rigidity}]
+Fix $n,d,s,\Lambda$ and suppose the class $\mathcal C$ of nonflat solutions with this regularity bound is
+nonempty. By Lemmas~\ref{contact} and~\ref{regular}, every $\mu\in\mathcal C$ has regular points $M_\mu\ne
+\varnothing$. By \eqref{ar} their densities admit a common positive lower bound, so
+$\rho_*=\inf_{\mu\in\mathcal C,\ x\in M_\mu}\rho_\mu(x)>0$. For $x\in M_\mu$ there exists $R$ with
+$e(x,R)=\eps_0/2$. Indeed $e(x,r)\to0$ as $r\downarrow0$, whereas Proposition~\ref{improve} gives
+$$
+\sup_{R>0}e(x,R)\le\eps_0/2\quad\Longrightarrow\quad
+e(x,r)\le\inf_{R\ge2r}(r/R)^\alpha=0,
+$$
+contradicting nonflatness. Choose $\mu^{(i)},x_i$ approaching the infimum and normalize at the corresponding
+$R_i$ as in Section~\ref{sec:tangents}. This preserves the density since
+$$
+\frac{\mu^{(i)}_{x_i,R_i}(B(0,t))}{t^d}
+=\frac{\mu^{(i)}(B(x_i,R_i t))}{(R_i t)^d}.
+$$
+Let $t\downarrow0$ for fixed $i$. After extraction, compactness preserves $\Lambda$, and continuity of the
+error and Lemma~\ref{regular} yield
+$$
+0<e(0,1)=\eps_0/2<\eps_0,\quad
+\rho(0)=\lim_i\rho_{\mu^{(i)}}(x_i)=\rho_*\le\rho(x)\quad(x\in M).
+$$
+The first inequality keeps the limit nonflat.
+
+For every unit normal $\theta$ and sufficiently small $t>0$,
+$$
+|t\theta-u-v(u)|^2\ge t^2+(1-2Ct)|u|^2,\quad \delta(t\theta)=t
+$$
+by the quadratic graph bound and separation from the rest of the support. If $0<s<2$, the uniform gap
+following \eqref{strict} and the expansion \eqref{T} imply
+$$
+0<\frac{\rho_*m_B}{c_{n,p}}\int_1^2h^{(k-s)/2-1}\,dh
+\le\av{F(t\theta)}-C_s\rho_*t^{-s}=O(t^{2-s})\longrightarrow0,
+$$
+a contradiction.
+
+Suppose $s\ge2$. By \eqref{density},
+$$
+\frac{k+2s-4}{ks}\ge\frac1s>0,\quad
+\Delta_M(\rho^{2/s})=-\frac{k+2s-4}{ks}|A|^2\rho^{2/s}\le0 .
+$$
+The minimum principle gives $\rho=\rho_*$ near zero, hence $A=0$ there. The measure agrees locally with
+$\rho_*\HH^d$ on a plane. In coordinates on and normal to this plane write $F/(C_s\rho_*)=t^{-s}+g(z,w),\quad
+t=|w|$, where $g$ is the potential of the normalized difference from the entire plane measure. This difference
+vanishes on a ball around zero and its tails admit derivatives of every order by \eqref{ar}. Thus $g$ is
+smooth across the plane on a smaller ball, and the uniform strict bound in \eqref{strict} along the normal
+gives $g(0,0)>0$.
+
+Set
+$$
+v=\begin{cases}
+t^{-a}((1+t^sg)^{a/s}-1)&(a>0),\\
+\log(1+t^s g)&(a=0).
+\end{cases}
+$$
+By \eqref{scalar}, $v$ is harmonic off the patch. Taylor expansion gives $|v|+t|\nabla v|\lesssim t^{s-a}$.
+Since $k-1=a+1$, the integral in the normal variables is bounded even for $s<a$ by
+$$
+C\int_0^\eta t^{k-1+s-a}\,dt=\frac{C\eta^{s+2}}{s+2}.
+$$
+For a compactly supported smooth test $\phi$ in the smaller ball, integration by parts in $t>\tau$ gives
+$$
+\left|\int_{t>\tau}v\Delta\phi\right|
+\le C_\phi\tau^{k-1}(\tau^{s-a}+\tau^{s-a-1})
+=O_\phi(\tau^{s+1}+\tau^s).
+$$
+The limit is zero. Weyl's lemma makes $v$ smooth across the patch. For $s<a$ this contradicts
+$v(0,w)=t^{s-a}((a/s)g(0,0)+o(1))$, which diverges at zero. For $s>a$ the extension vanishes at the origin and
+is nonnegative nearby, strictly positive off the plane. This contradicts the minimum principle. The case $s=a$
+was excluded. This proves rigidity.
+
+Conversely, for a plane of density $\rho>0$, write $X=(z,w)$ in tangential and normal coordinates and set
+$t=|w|>0$. For any $s>0$, the substitution $u=z+tv$ gives
+$$
+F(X)=\rho\int_{\R^d}(t^2+|z-u|^2)^{-(d+s)/2}\,du
+=C_s\rho\, t^{-s},\quad D=(C_s\rho)^{-1/s}t.
+$$
+Since $\Delta t=(k-1)/t$ and $|\nabla t|=1$ off the plane, this satisfies \eqref{scalar}.
+\end{proof}
+
+\section{Compact supports, ratios and Green functions}\label{sec:applications}
+We now separate the role of the all-scale assumption in \eqref{ar} from the restrictions on the exponents. The
+first argument uses only the behavior of the potential at infinity.
+
+\subsection{Compact supports}
+\begin{corollary}\label{cor:compact}
+Let $0<d<n-1$, $s>0$, $s\ne k-2$ and $k=n-d$. Let $\mu$ be any nonzero finite positive measure of compact
+support $E\subset\R^n$. For the functions in \eqref{eq:potentials}, $L_{s,\mu}D_{s,\mu}$ cannot vanish
+throughout the exterior of a ball containing $E$.
+\end{corollary}
+\begin{proof}
+Take $E\subset B(0,R_0)$ and set $M=\mu(E)>0$, $R=|X|>2R_0$. For $q=p,p+2$, the estimate $||X-y|-R|\le R_0$
+and the mean value theorem give $\sup_{y\in E}\left||X-y|^{-q}-R^{-q}\right| \le C_q R_0 R^{-q-1}$.
+Consequently, uniformly in $X/R$,
+$$
+\begin{aligned}
+F&=MR^{-p}(1+O(R^{-1})),\quad
+G=MR^{-p-2}(1+O(R^{-1})),\\
+\nabla\log D
+&=\frac{p}{sF}\left(XG-\int_E y|X-y|^{-p-2}\,d\mu(y)\right)
+=\frac ps\frac{X}{R^2}+O(R^{-2}).
+\end{aligned}
+$$
+The vector integral has norm at most $R_0G$. Compact support justifies the differentiation in \eqref{grad} for
+$R>2R_0$. If the equation held for large $R$, then
+$$
+\left(\frac ps\right)^2
+=\lim_{R\to\infty}R^2|\nabla\log D|^2
+=\lim_{R\to\infty}\frac{pR^2G}{sF}=\frac ps,
+$$
+contrary to $p=d+s>s$.
+\end{proof}
+
+In particular, Theorem~\ref{rigidity} retains its conclusion if one imposes the regularity bounds only for
+$0<r<\operatorname{diam} E$. An unbounded support then satisfies \eqref{ar}. A bounded support of a nonzero
+Radon measure is excluded by Corollary~\ref{cor:compact}.
+
+\subsection{Ratios for a fixed measure}
+Return to \eqref{ar} with $0<d<n-1$. Write $D_q=D_{q,\mu}$ for $q>0$.
+
+\begin{corollary}\label{cor:ratio}
+Suppose $k>2$ and $s>0$, $s\ne a=k-2$. Then
+$$
+\nabla(D_s/D_a)=0\ \text{in }\Omega
+\quad\Longleftrightarrow\quad \mu\ \text{is flat}.
+$$
+In particular, if a Green function with pole at infinity for $L_{a,\mu}$ is a positive multiple of $D_s$, then
+$d$ is an integer and $\mu$ is flat.
+\end{corollary}
+\begin{proof}
+By the two-segment argument in Section~\ref{sec:selection}, $\Omega$ is connected. Thus $D_s=cD_a$ for some
+$c>0$, and
+$$
+D_s^{2-k}=c^{2-k}D_a^{-a}
+=c^{2-k}\int_E |X-y|^{2-n}\,d\mu(y).
+$$
+For $X$ in a fixed compact subset of $\Omega$ and sufficiently large $R$, the tail beyond $B(0,R)$ of a
+derivative of order $l\le2$ is bounded by $C_l\sum_{j\ge0}(2^jR)^{2-n-l+d}\lesssim R^{-a-l}$. Thus
+$$
+\Delta D_s^{2-k}=0\quad\Longrightarrow\quad
+D_s\Delta D_s=(k-1)|\nabla D_s|^2
+\quad\Longrightarrow\quad \mu\text{ is flat}
+$$
+by Theorem~\ref{rigidity}. Conversely on a plane of constant density $\rho$,
+$D_s/D_a=(C_a\rho)^{1/a}(C_s\rho)^{-1/s}$. The last assertion follows from \cite[Corollary~6.6]{DEM}, which
+identifies the Green function with $D_a$ up to a positive factor.
+\end{proof}
+
+For the preliminary all-pairs question in \cite[p.~141, (34)]{HDR}, one can also use a limit of exponents,
+even when $1<k\le2$. Suppose that for a fixed $s>0$ and a sequence $q_j\to\infty$, $\nabla(D_{q_j}/D_s)=0$ in
+$\Omega$. For each $X\in\Omega$, write $\delta=\delta(X)$ and fix $x\in E$ with $|X-x|=\delta$. For $q>s$ and
+$\eta>0$ we have
+$$
+(\delta+\eta)^{-d-q}\mu(B(x,\eta))
+\le D_q(X)^{-q}
+\le\delta^{s-q}D_s(X)^{-s}.
+$$
+Taking inverse $q$th roots at fixed $\eta>0$ gives
+$\delta\le\liminf_{q\to\infty}D_q(X)\le\limsup_{q\to\infty}D_q(X) \le\delta+\eta$. Let $\eta\downarrow0$. By
+connectedness the ratios are constant. At any fixed $X_0\in\Omega$,
+$$
+\frac{\delta(X)}{D_s(X)}
+=\lim_j\frac{D_{q_j}(X_0)}{D_s(X_0)}
+=\frac{\delta(X_0)}{D_s(X_0)}.
+$$
+Thus $\delta$ is smooth off $E$. Its Lipschitz bound and its unit slope on every shortest segment to $E$ give
+$|\nabla\delta|=1$ there. Now $|\nabla D_s|$ is a positive constant and \cite[Corollary~3.2]{DEM} gives
+flatness.
+
+\subsection{A Carleson condition for a quotient}
+We recall the geometric criterion used below. A set $\mathcal B$ of pairs in $E\times(0,\infty)$ satisfies a
+Carleson packing condition if
+\begin{equation}\label{eq:packing}
+\int_{E\cap B(x,R)}\int_0^R
+\mathbf{1}_{\mathcal B}(y,r)\,\frac{dr}{r}\,d\mu(y)
+\le C_{\mathcal B} R^d
+\quad(x\in E,\ R>0).
+\end{equation}
+For integral $d$, set
+$$
+b_E(y,r)=\inf_P\frac1r\left(
+\sup_{Z\in E\cap B(y,r)}\dist(Z,P)
++\sup_{Z\in P\cap B(y,r)}\dist(Z,E)\right),
+$$
+where $P$ runs through affine $d$-planes meeting $B(y,r)$. For nonintegral $d$ set $b_E=+\infty$. In the
+integral case write $J(y,r,P)$ for the normalized expression being minimized. Then
+$$
+b_E(y,r)=\inf_{j\ge2}
+\min_{\dist(y,P)\le(1-1/j)r}J(y,r,P).
+$$
+The open balls make both suprema lower semicontinuous. The closed constraint has locally bounded offsets, so
+compactness preserves lower semicontinuity under minimization. The countable infimum is Borel.
+
+By the bilateral weak geometric lemma \cite[Theorem~I.2.4]{DS}, it suffices for uniform rectifiability to
+prove \eqref{eq:packing} for $\mathcal B_\varepsilon=\{(y,r): b_E(y,r)\ge\varepsilon\}$ for every
+$\varepsilon>0$. See also \cite[Definition~4.2 and the ensuing discussion]{DEM}. The choice of $\mu$ in
+\eqref{eq:packing} is immaterial by $\mu\sim\HH^d\lfloor E$. Allowing arbitrary ball centers gives the same
+packing condition. Indeed, if $y_0\in E\cap B(X,R)$, then $E\cap B(X,R)\subset E\cap B(y_0,2R)$ and
+$(0,R)\subset(0,2R)$. If the ball misses $E$, its packing integral is zero.
+
+\begin{corollary}\label{cor:carleson}
+Suppose \eqref{ar} holds with $0<d<n-2$, and fix $s>0$ with $s\ne a$. Set $Q=D_s/D_a$. Then $d$ is an integer
+and $E$ is uniformly rectifiable if and only if there is a constant $C$ such that
+\begin{equation}\label{eq:carleson}
+\nu(B(x,R))\le CR^d
+\quad(x\in E,\ R>0),\quad
+d\nu=\mathbf{1}_\Omega|\nabla Q|^2\delta^{2-k}\,dX .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Assume first that $d$ is an integer and $E$ is uniformly rectifiable. By \cite[Definition~1.17 and
+Lemma~1.26]{F} with $\alpha=a$ and $\beta=s$,
+$$
+\nu(B(x,R))=\int_{B(x,R)\cap\Omega}
+|\delta\nabla Q|^2\delta^{-k}\,dX\lesssim\mu(B(x,R))\lesssim R^d.
+$$
+Conversely, fix $\varepsilon>0$. For $K\ge2$ let $W_K(y,r)=\{X\in B(y,Kr):\delta(X)>r/K\}$. There are $K$ and
+$\eta>0$, depending only on $n,d,s,\Lambda,\varepsilon$, such that
+\begin{equation}\label{eq:window}
+r^{-d}\nu(W_K(y,r))<\eta
+\quad\Longrightarrow\quad
+d\in\mathbb N\ \text{and}\ b_E(y,r)<\varepsilon .
+\end{equation}
+For nonintegral $d$, the conclusion means that the antecedent is impossible. To prove this assertion, suppose
+it fails with $K=i$ and $\eta=1/i$ along a sequence of measures and pairs $(y_i,r_i)$. Normalize each pair to
+$(0,1)$ as in Section~\ref{sec:tangents}. Indeed the quotient for the normalized measure is $Q(y_i+r_i X)$, so
+$$
+\nu_{\mu_{y_i,r_i}}(B)=r_i^{2+k-2-n}\nu_\mu(y_i+r_i B)
+=r_i^{-d}\nu_\mu(y_i+r_i B).
+$$
+
+Write $E_i,Q_i,\delta_i,\nu_i$ for the normalized objects. After extraction the supports converge locally in
+distance and the quotients converge smoothly off the limiting support $E_\infty$. For every compact
+$B\subset\R^n\setminus E_\infty$ we have $B\subset W_i(0,1)$ for all large $i$ in the normalized geometry.
+Hence $\int_B|\nabla Q_\infty|^2\delta_\infty^{2-k}\,dX =\lim_i\nu_i(B)=0$. Corollary~\ref{cor:ratio} gives
+integrality and a limiting plane $P=E_\infty$ through the origin. In particular $b_{E_i}(0,1)\le
+2\sup_{B(0,1)}|\delta_i-\dist(\cdot,P)|\longrightarrow0$, contradicting failure of the conclusion. This proves
+\eqref{eq:window}.
+
+Now assume \eqref{eq:carleson}. Let $\mathcal B$ be all pairs if $d$ is nonintegral, and $\mathcal
+B_\varepsilon$ otherwise. By \eqref{eq:window}, $\eta\mathbf{1}_{\mathcal B}(y,r) \le r^{-d}\nu(W_K(y,r))$.
+For $y\in E\cap B(x,R)$ and $0<r<R$,
+$$
+X\in W_K(y,r)\ \Longrightarrow\
+X\in B(x,(K+1)R),\quad
+\delta(X)/K<r<K\delta(X),\quad y\in B(X,Kr).
+$$
+Tonelli's theorem and the upper mass bound therefore yield
+$$
+\begin{aligned}
+\eta\int_{E\cap B(x,R)}\int_0^R\mathbf{1}_{\mathcal B}(y,r)
+\,\frac{dr}{r}\,d\mu(y)
+&\le\int_{B(x,(K+1)R)\cap\Omega}
+\int_{\delta(X)/K}^{K\delta(X)}
+\frac{\mu(B(X,Kr))}{r^d}\,\frac{dr}{r}\,d\nu(X)\\
+&\lesssim K^d\log K\,\nu(B(x,(K+1)R))\lesssim_K R^d .
+\end{aligned}
+$$
+Indeed $\mu(B(X,Kr))\lesssim(2Kr)^d$ by recentering at a support point when the ball meets $E$. If
+$d\notin\mathbb N$, this would give
+$$
+\infty=\eta\mu(B(x,R))\int_0^R\frac{dr}{r}\lesssim_K R^d .
+$$
+Thus $d$ is integral and \eqref{eq:packing} for all $\mathcal B_\varepsilon$ yields uniform rectifiability.
+\end{proof}
+
+\subsection{Approximation by a Green function}
+Following \cite[Definitions~1.5 and~1.14]{Green}, we call a set of pairs prevalent if its complement satisfies
+\eqref{eq:packing}. In the application below, the approximating matrix is the identity at every good pair.
+
+\begin{corollary}\label{dm}
+For $0<d<n-1$, $d\ne n-2$, and $\alpha>0$ with $\alpha\ne n-d-2$, property
+$\Upsilon_{\mathrm{flat}}(d,\alpha,\Delta)$ in \cite[Definition~8.1]{Green} holds.
+
+In particular let $\Omega$ be an unbounded domain with unbounded boundary $E=\partial\Omega$ supporting a
+measure $\mu$ as in \eqref{ar}. Let $A$ be a real measurable matrix in $\Omega$, bounded and uniformly
+elliptic, and let $G^\infty$ be a Green function with pole at infinity for
+$$
+L=-\Div(D_{\alpha,\mu}^{1-k}A\nabla).
+$$
+For each fixed $\varepsilon>0$ and $K\ge1$, assume that each of the following two sets of pairs $(x,r)\in
+E\times(0,\infty)$ is prevalent.
+\begin{enumerate}
+\item The pairs satisfying
+$$
+\int_{\Omega\cap B(x,Kr)\cap\{\delta\ge r/K\}}|A(X)-I|\,dX
+\le\varepsilon r^n.
+$$
+\item The pairs for which there is a number $c=c(x,r,\varepsilon,K)>0$ such that
+$$
+\sup_{X\in\Omega\cap B(x,Kr)}
+|D_{\alpha,\mu}(X)-cG^\infty(X)|\le\varepsilon r .
+$$
+\end{enumerate}
+Then $d$ is an integer and $E$ is uniformly rectifiable.
+\end{corollary}
+\begin{proof}
+Let $\Omega$ be a domain as in \cite[Definition~8.1]{Green}, with the standing assumption of unbounded domain
+and boundary. The complement of $E=\partial\Omega$ is connected by the two-segment argument in
+Section~\ref{sec:selection}, since $d+1<n$. As $\Omega$ is nonempty and both open and relatively closed in
+$\R^n\setminus E$, it is the entire complement. For $D=D_{\alpha,\mu}$ and $k\ne2$ we have $\Delta D^{2-k}
+=(2-k)D^{-k}\left(D\Delta D-(k-1)|\nabla D|^2\right)$. Thus harmonicity in \cite[(8.2)]{Green} gives
+\eqref{scalar}, and Theorem~\ref{rigidity} with $s=\alpha$ supplies the required flatness. At $k=2$ the zero
+power is constant for every measure, which explains the exclusion here.
+
+Boundedness and ellipticity are \cite[(2.4)--(2.5)]{Green}. Condition (i) gives \cite[(1.7)--(1.9)]{Green}
+with $A_0=I$, and (ii) is \cite[(1.16)]{Green} for precisely the same exponent and measure as in $L$. For
+fixed $\varepsilon,K$ denote the two exceptional sets by $\mathcal B_1,\mathcal B_2$. By \eqref{eq:packing},
+$$
+\mathbf1_{\mathcal B_1\cup\mathcal B_2}
+\le\mathbf1_{\mathcal B_1}+\mathbf1_{\mathcal B_2},\quad
+C_{\mathcal B_1\cup\mathcal B_2}\le C_{\mathcal B_1}+C_{\mathcal B_2}.
+$$
+The two conditions hold simultaneously on a prevalent set, so \cite[Theorem~8.8]{Green} applies.
+\end{proof}
+
+\noindent\textbf{AI disclosure.} The author used ChatGPT and Codex to explore proof strategies and assist
+in drafting and checking parts of the mathematical arguments. After reviewing and verifying the arguments
+in the final manuscript, the author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{DEM} G. David, M. Engelstein and S. Mayboroda, Square functions, nontangential limits, and harmonic
+measure in codimension larger than 1, Duke Math. J. {\bf 170} (2021), 455--501.
+
+\vspace{-0.3cm}
+
+\bibitem{DFM} G. David, J. Feneuil and S. Mayboroda, Elliptic theory for sets with higher co-dimensional
+boundaries, Mem. Amer. Math. Soc. {\bf 274} (2021), no.~1346, vi+123 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{DFMG} G. David, J. Feneuil and S. Mayboroda, Green function estimates on complements of low-dimensional
+uniformly rectifiable sets, Math. Ann. {\bf 385} (2023), 1797--1821.
+
+\vspace{-0.3cm}
+
+\bibitem{DLM} G. David, L. Li and S. Mayboroda, Carleson estimates for the Green function on domains with lower
+dimensional boundaries, J. Funct. Anal. {\bf 283} (2022), Paper No. 109553, 42 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{Green} G. David and S. Mayboroda, Approximation of Green functions and domains with uniformly
+rectifiable boundaries of all dimensions, Adv. Math. {\bf 410} (2022), Paper No. 108717, 52 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{DMur} G. David and S. Mayboroda, Harmonic measure is absolutely continuous with respect to the
+Hausdorff measure on all low-dimensional uniformly rectifiable sets, Int. Math. Res. Not. IMRN (2023), no.~11,
+9319--9426.
+
+\vspace{-0.3cm}
+
+\bibitem{DS} G. David and S. Semmes, {\it Analysis of and on uniformly rectifiable sets}, Math. Surveys Monogr.,
+vol.~38, Amer. Math. Soc., Providence, RI, 1993.
+
+\vspace{-0.3cm}
+
+\bibitem{EJM} M. Engelstein, C. Jeznach and S. Mayboroda, Non-local distance functions and geometric regularity,
+Adv. Math. {\bf 445} (2024), Paper No. 109649.
+
+\vspace{-0.3cm}
+
+\bibitem{Fed} H. Federer, {\it Geometric measure theory}, Grundlehren Math. Wiss., vol.~153, Springer-Verlag,
+New York, 1969.
+
+\vspace{-0.3cm}
+
+\bibitem{F} J. Feneuil, Absolute continuity of the harmonic measure on low dimensional rectifiable sets, J.
+Geom. Anal. {\bf 32} (2022), Paper No. 247, 36 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{HDR} J. Feneuil, {\it Boundary value problems in domains with boundaries of high or mixed codimension},
+Habilitation \`a diriger des recherches, Universit\'e Paris-Saclay, 2025.
+
+\vspace{-0.3cm}
+
+\bibitem{FL} J. Feneuil and L. Li, A Green function characterization of uniformly rectifiable sets of any
+codimension, Adv. Math. {\bf 430} (2023), Paper No. 109220, 45 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{FLM} J. Feneuil, L. Li and S. Mayboroda, Green functions and smooth distances, Math. Ann. {\bf 389}
+(2024), 2637--2727.
+
+\vspace{-0.3cm}
+
+\bibitem{P} P. Perstneva, On an obstacle to the converse of Dahlberg's theorem in high codimensions, Math. Z.
+{\bf 305} (2023), Paper No. 6, 36 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{Young} L.~C. Young, An inequality of the H\"older type, connected with Stieltjes integration, Acta
+Math. {\bf 67} (1936), 251--282.
+
+\end{thebibliography}
+\end{document}

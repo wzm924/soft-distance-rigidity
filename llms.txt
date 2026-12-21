@@ -1,0 +1,13 @@
+# Rigidity of soft distances solving their associated degenerate elliptic equation
+
+> Flatness and uniform rectifiability through soft distances and degenerate elliptic equations in higher codimension.
+
+Author: Ziming Wang. Preprint, 2026. The PDF matches the Zenodo deposit.
+
+## Paper
+- [Abstract and theorems](https://wzm924.github.io/soft-distance-rigidity/)
+- [English and Chinese research summary](https://wzm924.github.io/soft-distance-rigidity/paper.md)
+- [Full text PDF](https://wzm924.github.io/soft-distance-rigidity/main.pdf)
+- [LaTeX source](https://wzm924.github.io/soft-distance-rigidity/main.tex)
+- [Zenodo DOI](https://doi.org/10.5281/zenodo.25473867)
+- [BibTeX](https://wzm924.github.io/soft-distance-rigidity/citation.bib)
